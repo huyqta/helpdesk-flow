@@ -1,0 +1,23 @@
+# HD-001 Evidence
+Date: 2026-12-01T00:33:34+07:00
+Environment: Windows (pwsh)
+Node.js: v24.12.0
+Git Commit: c75b92a
+
+## 1. Checkpoint Command
+$ node -e "console.log('A'); Promise.resolve().then(() => console.log('B')); console.log('C')"
+Output:
+A
+C
+B
+Exit Code: 0
+
+## 2. queueMicrotask Experiment (Bài tự làm)
+$ node -e "console.log('A'); queueMicrotask(() => console.log('Q')); Promise.resolve().then(() => console.log('B')); console.log('C')"
+Output:
+A
+C
+Q
+B
+Exit Code: 0
+
