@@ -67,3 +67,14 @@
 - [x] Ghi được `A`, `C`, `B` và giải thích vì sao callback chạy sau `C`.
 - [x] Phân loại đúng lỗi dữ liệu nhập (`400`) và lỗi máy chủ (`500`).
 - [x] Lưu lệnh, phiên bản, kết quả và mã thoát vào `evidence/HD-001/checkpoint.log`.
+
+## HD-002 — Chuẩn bị môi trường và kiểm tra lần chạy đầu
+
+- **Bài:** HD-002 | **Ngày:** 2026-12-01 | **Môi trường:** Windows (amd64), `pwsh` | **Commit:** `c75b92a`
+- **Phiên bản thực tế:** Node.js `v24.12.0`, npm `11.6.2`, Git `2.52.0.windows.1`, Docker Client `29.9.3` / Compose `v5.7.0` (daemon chưa chạy).
+- **Bàn giao & bằng chứng:** [summary.md](../evidence/HD-002/summary.md) · [smoke.log](../evidence/HD-002/smoke.log)
+- **Tóm tắt kết quả:**
+  - `npm --prefix starter ci --offline` thành công; `npm --prefix starter test` đạt **3/3 test**.
+  - Smoke test `http-server.mjs`: `/health` trả `200` với `{"status":"ok"}`, `/missing` trả `404`, sau khi dừng server thì `curl` lỗi kết nối (`exit 7`).
+  - **Lỗi môi trường đã gặp & xử lý:** Chạy `npm --prefix starter ci --offline` sai thư mục gây `EUSAGE` (thiếu `package-lock.json`); chạy đúng từ thư mục gốc thì thành công. Cổng `3100` đã có tiến trình chạy sẵn (`EADDRINUSE`), cần kiểm tra cổng trống trước khi khởi động server.
+  - **Docker:** Daemon chưa chạy → cần mở Docker Desktop và bật tích hợp WSL 2 trước `HD-009`.

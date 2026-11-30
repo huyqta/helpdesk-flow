@@ -1,0 +1,61 @@
+# HD-002 Smoke & Environment Log
+Date: 2026-12-01T00:46:16+07:00
+OS: Windows (amd64)
+Shell: pwsh
+Git Commit: c75b92a
+
+## Tool Versions
+$ node --version
+v24.12.0
+
+$ npm --version
+11.6.2
+
+$ git --version
+git version 2.52.0.windows.1
+
+$ docker version
+Client: 29.9.3 (API 1.56, Context: desktop-linux)
+Server: failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine
+Exit Code: 1
+
+$ docker compose version
+Docker Compose version v5.7.0
+Exit Code: 0
+
+## Starter Install & Tests
+$ npm --prefix starter ci --offline
+up to date, audited 1 package in 1s
+found 0 vulnerabilities
+Exit Code: 0
+
+$ npm --prefix starter test
+✔ GET /health trả về JSON và mã 200 (41.1656ms)
+✔ Đường dẫn chưa hỗ trợ trả về mã 404 (9.615ms)
+✔ Sai phương thức trả về mã 405 và header Allow (6.8425ms)
+tests 3 | pass 3 | fail 0
+Exit Code: 0
+
+## Smoke Test (PORT=3000)
+$ node starter/node-labs/http-server.mjs
+Máy chủ đang nghe tại http://127.0.0.1:3000
+
+$ curl.exe -i -s http://127.0.0.1:3000/health
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+{"status":"ok"}
+Exit Code: 0
+
+$ curl.exe -s -o NUL -w "%{http_code}\n" http://127.0.0.1:3000/missing
+404
+Exit Code: 0
+
+$ Stop-Process (dừng máy chủ)
+$ curl.exe -fsS http://127.0.0.1:3000/health
+curl: (7) Failed to connect to 127.0.0.1:3000 after 0 ms: Could not connect to server
+Exit Code: 7
+
+## Port 3100 Check
+- Port 3100 đang có tiến trình lắng nghe sẵn: GET /health trả {"status":"ok"} (exit 0), GET /missing trả 404.
+- Port 3000 được xác nhận trống (PORT_3000_LISTENING=False) trước khi chạy smoke test trên cổng 3000.
+
