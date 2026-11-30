@@ -30,4 +30,4 @@ stack:
   delivery: "GitHub Actions, Docker, Terraform, Cloud Run, Cloud SQL, Artifact Registry, Secret Manager, Cloudflare Pages"
 publication:
   repository: huyqta/helpdesk-flow
-  status: đang xuất bản
+  status: đã xuất bản

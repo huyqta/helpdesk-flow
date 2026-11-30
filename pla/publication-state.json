@@ -1,1 +1,119 @@
-{}
+{
+  "repository": "huyqta/helpdesk-flow",
+  "default_branch": "main",
+  "reference_branch": "reference",
+  "issues": {
+    "HD-001": {
+      "number": 1,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/1"
+    },
+    "HD-002": {
+      "number": 2,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/2"
+    },
+    "HD-003": {
+      "number": 3,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/3"
+    },
+    "HD-004": {
+      "number": 4,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/4"
+    },
+    "HD-005": {
+      "number": 5,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/5"
+    },
+    "HD-006": {
+      "number": 6,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/6"
+    },
+    "HD-007": {
+      "number": 7,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/7"
+    },
+    "HD-008": {
+      "number": 8,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/8"
+    },
+    "HD-014": {
+      "number": 9,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/9"
+    },
+    "HD-009": {
+      "number": 10,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/10"
+    },
+    "HD-015": {
+      "number": 11,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/11"
+    },
+    "HD-010": {
+      "number": 12,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/12"
+    },
+    "HD-011": {
+      "number": 13,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/13"
+    },
+    "HD-012": {
+      "number": 14,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/14"
+    },
+    "HD-016": {
+      "number": 15,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/15"
+    },
+    "HD-013": {
+      "number": 16,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/16"
+    },
+    "HD-017": {
+      "number": 17,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/17"
+    },
+    "HD-018": {
+      "number": 18,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/18"
+    },
+    "HD-019": {
+      "number": 19,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/19"
+    },
+    "HD-020": {
+      "number": 20,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/20"
+    },
+    "HD-022": {
+      "number": 21,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/21"
+    },
+    "HD-021": {
+      "number": 22,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/22"
+    },
+    "HD-023": {
+      "number": 23,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/23"
+    },
+    "HD-024": {
+      "number": 24,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/24"
+    },
+    "HD-025": {
+      "number": 25,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/25"
+    },
+    "HD-026": {
+      "number": 26,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/26"
+    },
+    "HD-027": {
+      "number": 27,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/27"
+    },
+    "HD-028": {
+      "number": 28,
+      "url": "https://github.com/huyqta/helpdesk-flow/issues/28"
+    }
+  }
+}

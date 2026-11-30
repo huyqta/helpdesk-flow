@@ -27,3 +27,9 @@ Kế hoạch 16 tuần, 10–12 giờ mỗi tuần. 28 bài gồm khoảng 148 g
 - [Đặc tả](pla/project-spec.yaml), [lộ trình và quan hệ phụ thuộc](pla/roadmap.json), [trạng thái kiểm chứng](evidence/README.md).
 
 Mã khởi đầu trong `starter/` gồm máy chủ Node.js mẫu và ba bài test tự động. Anh xây sản phẩm theo từng bài. Các bài thực hành và tiêu chí qua từng mốc nằm trong `issues/` và `pla/roadmap.json`.
+
+## Học trên GitHub
+
+- Mở [HD-001](https://github.com/huyqta/helpdesk-flow/issues/1) để bắt đầu. Xem [toàn bộ 28 GitHub Issues](https://github.com/huyqta/helpdesk-flow/issues).
+- Bài [HD-022](https://github.com/huyqta/helpdesk-flow/issues/21) hướng dẫn dựng hạ tầng Google Cloud bằng Terraform.
+- Xem [ví dụ stream ở nhánh tham khảo](https://github.com/huyqta/helpdesk-flow/tree/reference/reference) sau khi làm HD-003.
