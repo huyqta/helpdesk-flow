@@ -1,0 +1,37 @@
+2ac9696e774461b7c501857c4f5b24e43eb9eb76
+Linux 6.18.57 x86_64
+v24.22.3
+11.19.1
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+up to date in 643ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> helpdesk-flow-starter@0.1.0 test
+> node --test
+
+✔ GET /health trả về JSON và mã 200 (68.969608ms)
+✔ Đường dẫn chưa hỗ trợ trả về mã 404 (13.932328ms)
+✔ Sai phương thức trả về mã 405 và header Allow (5.135349ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.873669
+curl: (7) Failed to connect to 127.0.0.1 port 3100 after 1 ms: Could not connect to server
+Máy chủ đang nghe tại http://127.0.0.1:3100
+{"status":"ok"}
+Đường dẫn lạ: 404
+Kết nối đã đóng.
+A: bắt đầu chạy mã đồng bộ
+B: kết thúc mã đồng bộ
+C: callback của Promise
+D: callback của timer
+EEXIST: file already exists, open 'copy.txt'
+ENOENT: no such file or directory, open 'missing.txt'
+c3f9bf19fdd195c8c8de2626528834f025c3cada3177ce4d18f9935b495379f5  sample.txt
+c3f9bf19fdd195c8c8de2626528834f025c3cada3177ce4d18f9935b495379f5  copy.txt
+Kiểm tra kết thúc với mã 0.

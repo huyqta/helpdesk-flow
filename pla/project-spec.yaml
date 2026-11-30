@@ -1,0 +1,33 @@
+schema_version: "1.0"
+project_id: helpdesk-flow
+title: HelpDesk Flow
+content_language: vi
+domain: [software, cloud-devops]
+learner:
+  baseline: "Có kinh nghiệm dự án phần mềm. Chưa giả định đã nắm JavaScript bất đồng bộ, NestJS hoặc React."
+  mode: guided
+  duration_weeks: 16
+  weekly_hours: "10–12"
+constraints:
+  budget_limit_usd: null
+  budget_decision: "Chốt trần chi ở HD-022 trước apply. Chạy local trước. Dùng credit nếu còn đủ điều kiện."
+  privacy: "Tên giả và phiếu mô phỏng trong toàn bộ khóa."
+  environment: "Windows qua WSL 2 hoặc macOS/Linux với Bash."
+outcome:
+  demo: "Người yêu cầu tạo phiếu; nhân viên nhận và xử lý; người yêu cầu xem lịch sử; pipeline phát hành và có diễn tập rollback."
+  acceptance:
+    - "Người yêu cầu A chỉ truy cập phiếu của A."
+    - "Hai thao tác cùng version chỉ một thành công và chỉ sinh một sự kiện."
+    - "Pull request lỗi bị phát hiện. Staging deploy tự động sau khi qua CI."
+    - "Production phát hành chủ động, có bản ghi commit, image digest và Pages deployment."
+scope:
+  must_have: [phiên đăng nhập, quyền theo phiếu, lọc và phân trang, lịch sử trạng thái, kiểm thử, triển khai và vận hành]
+  out_of_scope: [microservices, GKE, thanh toán, đa tổ chức, tệp đính kèm, gửi email]
+stack:
+  runtime: "Node.js 24 LTS, TypeScript"
+  backend: "NestJS 11, PostgreSQL 17, pg và node-pg-migrate"
+  frontend: "React 19, Vite, React Router 7, TanStack Query 5, Playwright"
+  delivery: "GitHub Actions, Docker, Terraform, Cloud Run, Cloud SQL, Artifact Registry, Secret Manager, Cloudflare Pages"
+publication:
+  repository: huyqta/helpdesk-flow
+  status: đang xuất bản

@@ -1,0 +1,9 @@
+a86fb8e50dbc04d0a4bae887ad11a4259407928da05af599b3450f6483b6c625  helpdesk-flow/reference/README.md
+2080d53b568de43e81836323efef0777d83619c47eab74ec30c09ade1b0afcc0  helpdesk-flow/reference/node-labs/stream-copy.mjs
+68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53  helpdesk-flow/starter/.nvmrc
+a7f925833bcfe90d802a5027ccbcf8d7537e83213d152adfaa0c2bd4ea8cb735  helpdesk-flow/starter/node-labs/event-loop.mjs
+d34ea0fcd18e97ef2e98c3b4e669336393e6d6b1a1cd24d9e68e5aa309d6f9cb  helpdesk-flow/starter/node-labs/http-app.mjs
+dbb2f944e052bb3b12b54ff94706cca7cb42a5a7522e7b3ecde310a96c60f91b  helpdesk-flow/starter/node-labs/http-app.test.mjs
+17e7692e7e5be5f44b024162661bde22ca229f18cf7c5a18e4d749ef54989523  helpdesk-flow/starter/node-labs/http-server.mjs
+d8613f91458a67617ccb4da5600f14f7a5fb45ce77e885da8a29d28aa501f70a  helpdesk-flow/starter/package-lock.json
+cfedfdb62e8991836b4dd7f92905274faf789dd71423c4cc1ccec1862f9b9e29  helpdesk-flow/starter/package.json

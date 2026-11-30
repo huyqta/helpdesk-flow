@@ -1,0 +1,1226 @@
+{
+  "schema_version": "1.0",
+  "project_id": "helpdesk-flow",
+  "content_language": "vi",
+  "domain": [
+    "software",
+    "cloud-devops"
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "weeks": "1–2",
+      "title": "Nền tảng và Node.js",
+      "gate": "Giải thích thứ tự thực thi bất đồng bộ và chạy được máy chủ HTTP cục bộ."
+    },
+    {
+      "id": "M2",
+      "weeks": "3–4",
+      "title": "NestJS và lát cắt nghiệp vụ đầu tiên",
+      "gate": "Máy chủ NestJS tạo và đọc phiếu, có kiểm tra dữ liệu và kiểm thử tự động."
+    },
+    {
+      "id": "M3",
+      "weeks": "5–7",
+      "title": "Dữ liệu, xác thực và quyền",
+      "gate": "PostgreSQL lưu bền vững, hai vai trò chỉ truy cập tài nguyên được cấp và thao tác đồng thời giữ đúng lịch sử."
+    },
+    {
+      "id": "M4",
+      "weeks": "8–10",
+      "title": "React từ giao diện tĩnh đến luồng thật",
+      "gate": "Hai vai trò hoàn thành công việc qua giao diện, kể cả khi tải chậm, phiên hết hạn hoặc dữ liệu vừa thay đổi."
+    },
+    {
+      "id": "M5",
+      "weeks": "11–12",
+      "title": "Đóng gói và tích hợp liên tục",
+      "gate": "Pull request lỗi bị chặn. Container backend khởi động được từ bản build sạch."
+    },
+    {
+      "id": "M6",
+      "weeks": "13–14",
+      "title": "Triển khai staging trên GCP và Cloudflare",
+      "gate": "Trình duyệt dùng Cloudflare Pages và NestJS trên Cloud Run với đăng nhập, dữ liệu bền vững và triển khai tự động."
+    },
+    {
+      "id": "M7",
+      "weeks": "15–16",
+      "title": "Phát hành, rollback và bàn giao",
+      "gate": "Có bản demo production giới hạn truy cập theo ứng dụng, diễn tập khôi phục và dọn được tài nguyên học."
+    }
+  ],
+  "issues": [
+    {
+      "id": "HD-001",
+      "title": "Đọc đường đi của một yêu cầu tạo phiếu",
+      "milestone": "M1",
+      "kind": "foundations",
+      "depends_on": [],
+      "estimated_hours": 3,
+      "learning_objectives": [
+        "Phân biệt JavaScript, TypeScript, Node.js, NestJS và React qua một luồng tạo phiếu."
+      ],
+      "steps": [
+        "Đọc docs/glossary.md và vẽ trình duyệt → máy chủ → cơ sở dữ liệu; đánh dấu nơi có thể trả 400 và 500.",
+        "Trong DevTools Console trên trang trắng, chạy `console.log('A'); Promise.resolve().then(() => console.log('B')); console.log('C')`. Dự đoán thứ tự trước khi chạy.",
+        "Tự chấm JavaScript, SQL, Git và Docker theo thang 0–2. Viết một ví dụ đã làm được cho mỗi mục đạt 2."
+      ],
+      "deliverables": [
+        "docs/learning-journal.md"
+      ],
+      "acceptance_criteria": [
+        "Ghi được A C B và giải thích vì sao callback chạy sau C.",
+        "Phân loại đúng lỗi dữ liệu nhập và lỗi máy chủ."
+      ],
+      "verification": [
+        "Mở Console, chạy lại biểu thức rồi đối chiếu với sơ đồ đã vẽ."
+      ],
+      "labels": [
+        "M1",
+        "Nền tảng"
+      ],
+      "knowledge": [
+        "HTTP, runtime, Promise, hàng đợi công việc và ranh giới frontend/backend."
+      ],
+      "troubleshooting": [
+        "Nếu Console chặn dán, gõ biểu thức trực tiếp hoặc dùng tab Snippets."
+      ],
+      "reflection": "Khi chuyển từ Node.js thuần sang NestJS, phần nào của luồng vẫn xảy ra như cũ?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-002",
+      "title": "Chuẩn bị môi trường và kiểm tra lần chạy đầu",
+      "milestone": "M1",
+      "kind": "environment",
+      "depends_on": [
+        "HD-001"
+      ],
+      "estimated_hours": 3,
+      "learning_objectives": [
+        "Khởi động bộ học trên máy cá nhân và ghi lại đủ thông tin tái hiện."
+      ],
+      "steps": [
+        "Làm lần lượt các bước trong docs/environment.md để kiểm tra Git, Node.js, npm và Docker.",
+        "Chạy `npm test` và `npm run lab:http` trong starter. Từ terminal thứ hai gọi `curl -i http://127.0.0.1:3000/health`.",
+        "Dừng máy chủ bằng Ctrl+C. Ghi hệ điều hành, phiên bản và đầu ra vào evidence/HD-002/."
+      ],
+      "deliverables": [
+        "evidence/HD-002/summary.md"
+      ],
+      "acceptance_criteria": [
+        "Bộ test báo 3 test pass, /health trả 200 và tắt máy chủ thành công.",
+        "Ghi rõ Docker có chạy được hay phải xử lý sau trước HD-009."
+      ],
+      "verification": [
+        "Chạy lại `npm test` trong starter và so JSON với docs/environment.md."
+      ],
+      "labels": [
+        "M1",
+        "Môi trường"
+      ],
+      "knowledge": [
+        "Smoke test, phiên bản runtime, cổng TCP, biến môi trường."
+      ],
+      "troubleshooting": [
+        "Nếu cổng 3000 đang bận, chạy `PORT=3100 npm run lab:http` trong Bash rồi đổi URL."
+      ],
+      "reflection": "Thông tin nào cần gửi cho người khác để họ tái hiện một lỗi môi trường?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-003",
+      "title": "Khảo sát event loop và đọc tệp dạng stream",
+      "milestone": "M1",
+      "kind": "lab",
+      "depends_on": [
+        "HD-002"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Quan sát máy chủ bị chặn và xử lý dữ liệu theo luồng."
+      ],
+      "steps": [
+        "Chạy `node node-labs/event-loop.mjs` trong starter và giải thích thứ tự in.",
+        "Viết `node-labs/stream-copy.mjs` nhận đường dẫn nguồn/đích. Dùng `pipeline(createReadStream(src), createWriteStream(dst, { flags: 'wx' }))` từ các module node:fs và node:stream/promises. Bắt lỗi, đặt exitCode=1 và giữ thông báo rõ.",
+        "Tạo tệp giả bằng `node -e \"process.stdout.write('ticket\\\\n'.repeat(100000))\" > sample.txt`, sao chép và kiểm tra bằng `cmp sample.txt copy.txt`.",
+        "Thêm vòng lặp tính toán khoảng 200 ms vào bản sao bài event loop, đo mức trễ timer bằng performance.now rồi bỏ vòng lặp."
+      ],
+      "deliverables": [
+        "starter/node-labs/stream-copy.mjs và log đo thời gian"
+      ],
+      "acceptance_criteria": [
+        "Tệp sao chép giống tệp nguồn. Gọi với đầu vào thiếu trả mã khác 0.",
+        "Giải thích backpressure và vì sao timer bị trễ khi chạy tác vụ đồng bộ."
+      ],
+      "verification": [
+        "Chạy `node node-labs/stream-copy.mjs sample.txt copy.txt`, `cmp` và thử đường dẫn nguồn sai với đích mới."
+      ],
+      "labels": [
+        "M1",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "Event loop, I/O, stream, backpressure, bộ nhớ đệm."
+      ],
+      "troubleshooting": [
+        "Nếu đích tồn tại, chọn tên mới. Cờ wx bảo vệ tệp đã có."
+      ],
+      "reflection": "Khi nào stream giúp giảm bộ nhớ nhưng vẫn không giải quyết được tác vụ nặng CPU?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-004",
+      "title": "Mở rộng máy chủ HTTP thuần bằng TypeScript",
+      "milestone": "M1",
+      "kind": "lab",
+      "depends_on": [
+        "HD-003"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Tự ghép thông tin từ method, URL, body và status trước khi dùng NestJS."
+      ],
+      "steps": [
+        "Chạy bộ test của máy chủ mẫu và lần từ createServer đến sendJson.",
+        "Dùng `npm install -D typescript @types/node`, tạo tsconfig với target ES2022, module/moduleResolution NodeNext, strict và noEmit. Viết hàm parse và kiểm tra payload ở tệp .mts. Khai báo kiểu Ticket với id, title, status.",
+        "Tích hợp `POST /tickets` vào http-app.mjs hoặc đổi app sang .mts. Giới hạn body 16 KiB trước JSON.parse, trả 400 với JSON lỗi và 413 với body vượt ngưỡng. Lưu phiếu trong Map, tạo ID bằng crypto.randomUUID, trả 201 và Location.",
+        "Thêm test cho body hợp lệ, title rỗng và body dài. Chạy `npx tsc --noEmit` và `npm test`."
+      ],
+      "deliverables": [
+        "starter/node-labs/ và package-lock.json"
+      ],
+      "acceptance_criteria": [
+        "201 kèm Location với dữ liệu hợp lệ.",
+        "400 cho title rỗng, 413 cho body quá cỡ, đường dẫn lạ vẫn 404."
+      ],
+      "verification": [
+        "Dùng `node --test` và curl POST với Content-Type application/json. Lưu phản hồi từng trường hợp."
+      ],
+      "labels": [
+        "M1",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "Kiểu tĩnh, kiểm tra đầu vào lúc chạy, status code và JSON."
+      ],
+      "troubleshooting": [
+        "Nếu import .mts vướng syntax cần chuyển đổi, dùng tsc để biên dịch hoặc chỉ dùng cú pháp có thể xóa kiểu."
+      ],
+      "reflection": "Khi TypeScript báo title là string, lúc nhận dữ liệu từ trình duyệt còn cần kiểm tra gì?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-005",
+      "title": "Tách module, controller và service trong NestJS",
+      "milestone": "M2",
+      "kind": "lab",
+      "depends_on": [
+        "HD-004"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Dùng dependency injection để tách HTTP khỏi quy tắc xử lý phiếu."
+      ],
+      "steps": [
+        "Chạy `npx @nestjs/cli@11 new api --package-manager npm --skip-git` ở gốc. Commit package-lock.json tạo ra.",
+        "Trong api, chạy `npx nest g module tickets`, `npx nest g controller tickets` và `npx nest g service tickets`. Viết TicketService dùng Map và TicketController gọi service.",
+        "Chuyển POST /tickets, GET /tickets/:id và GET /health sang Nest. Dùng NotFoundException cho ID không tồn tại.",
+        "Chạy `npm run start:dev` rồi so body với lab HTTP thuần."
+      ],
+      "deliverables": [
+        "api/src/tickets/ và api/package-lock.json"
+      ],
+      "acceptance_criteria": [
+        "Tạo được phiếu rồi gọi GET theo id. ID sai trả 404.",
+        "Controller không truy cập Map trực tiếp."
+      ],
+      "verification": [
+        "Chạy curl POST rồi dùng id trả về cho GET. Chạy `npm run build`."
+      ],
+      "labels": [
+        "M2",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "Module, controller, service, provider, dependency injection."
+      ],
+      "troubleshooting": [
+        "Nếu Nest báo can't resolve dependencies, kiểm tra providers và exports/imports của module."
+      ],
+      "reflection": "Đơn vị nào nên biết HTTP status, đơn vị nào nên chịu trách nhiệm quy tắc nghiệp vụ?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-006",
+      "title": "Kiểm tra dữ liệu và công bố hợp đồng giao diện",
+      "milestone": "M2",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-005"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Bảo vệ điểm vào hệ thống bằng kiểm tra dữ liệu và mô tả rõ phản hồi."
+      ],
+      "steps": [
+        "Chạy `npm install class-validator class-transformer @nestjs/swagger@11` trong api.",
+        "Tạo CreateTicketDto có title 3–120 ký tự và description tối đa 2000. Dùng `new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true })`.",
+        "Tách cấu hình app sang hàm dùng chung giữa main và test. Bật SwaggerModule tại /docs cho môi trường local/staging.",
+        "Thử gửi status do người dùng tự gán và đối chiếu hợp đồng OpenAPI với phản hồi thật."
+      ],
+      "deliverables": [
+        "api/src/tickets/dto/ và định nghĩa phản hồi của phiếu"
+      ],
+      "acceptance_criteria": [
+        "Title ngắn và trường thừa cùng trả 400.",
+        "OpenAPI mô tả 201, 400, 404 cho các điểm vào phù hợp."
+      ],
+      "verification": [
+        "Chạy `curl -fsS http://localhost:3000/docs-json` và gửi payload thừa qua curl."
+      ],
+      "labels": [
+        "M2",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "DTO, validation pipe, hợp đồng OpenAPI, whitelist."
+      ],
+      "troubleshooting": [
+        "Kiểm tra đang import class DTO theo runtime, tránh import type cho đối số cần validator."
+      ],
+      "reflection": "Vì sao dữ liệu thừa bị từ chối thay vì tự động bỏ qua trong bài này?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-007",
+      "title": "Mô hình hóa trạng thái phiếu",
+      "milestone": "M2",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-006"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Đưa quy tắc chuyển trạng thái về một nơi có thể kiểm thử."
+      ],
+      "steps": [
+        "Mở docs/requirements.md và viết bảng hành động được phép cho OPEN, IN_PROGRESS, RESOLVED.",
+        "Hiện thực hàm thuần transitionStatus. Tạo POST /tickets/:id/transitions với payload nextStatus, trả 409 khi trạng thái xung đột.",
+        "Thêm test tham số hóa cho từng cặp trạng thái. Giữ lịch sử trong bộ nhớ trong bài này và thêm GET /tickets/:id/events.",
+        "Dùng hai yêu cầu liên tiếp để chứng minh phiếu đã đóng không tự quay lại trạng thái xử lý. Bài mở đầu chưa có phân công, quy tắc phân công được bổ sung cùng quyền ở HD-012."
+      ],
+      "deliverables": [
+        "api/src/tickets/ticket-status.ts và bộ test chuyển trạng thái"
+      ],
+      "acceptance_criteria": [
+        "OPEN → IN_PROGRESS → RESOLVED đi được.",
+        "OPEN → RESOLVED trả 409, RESOLVED là trạng thái cuối."
+      ],
+      "verification": [
+        "Chạy `npm test -- --runInBand` và đối chiếu ma trận."
+      ],
+      "labels": [
+        "M2",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Quy tắc nghiệp vụ, xung đột trạng thái, hàm thuần."
+      ],
+      "troubleshooting": [
+        "Phân biệt 400 với tên trạng thái sai kiểu và 409 với trạng thái hợp lệ nhưng chuyển sai."
+      ],
+      "reflection": "Nếu thêm REOPEN theo yêu cầu khách hàng, những test và quyền nào cần sửa?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-008",
+      "title": "Kiểm thử lát cắt NestJS đầu tiên",
+      "milestone": "M2",
+      "kind": "review",
+      "depends_on": [
+        "HD-007"
+      ],
+      "estimated_hours": 4,
+      "learning_objectives": [
+        "Chứng minh máy chủ hoạt động qua điểm vào HTTP và phân biệt kiểm thử đơn vị với đầu cuối."
+      ],
+      "steps": [
+        "Dùng Supertest từ cấu hình Nest 11 mặc định để viết `api/test/tickets.e2e-spec.ts`. Khởi động app từ TestingModule và gọi hàm cấu hình dùng chung.",
+        "Tạo phiếu, đọc theo id, chuyển trạng thái, đọc lịch sử. Thêm trường hợp 400, 404 và 409.",
+        "Chèn tạm một lỗi vào hàm transitionStatus, quan sát bài test nào phát hiện rồi hoàn tác đúng đoạn vừa sửa."
+      ],
+      "deliverables": [
+        "api/test/tickets.e2e-spec.ts"
+      ],
+      "acceptance_criteria": [
+        "Kiểm thử chạy độc lập với máy chủ đang mở. Test thất bại khi quy tắc bị sửa sai rồi xanh sau khi sửa lại."
+      ],
+      "verification": [
+        "Chạy `npm test -- --runInBand`, `npm run test:e2e`, `npm run build`."
+      ],
+      "labels": [
+        "M2",
+        "Kiểm chứng"
+      ],
+      "knowledge": [
+        "Kiểm thử đơn vị, luồng HTTP đầy đủ, cô lập dữ liệu."
+      ],
+      "troubleshooting": [
+        "Gọi app.init trước request và app.close trong afterAll nếu test không thoát."
+      ],
+      "reflection": "Test nào sẽ vẫn xanh nếu controller quên dùng validation pipe?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-009",
+      "title": "Thiết kế bảng và truy vấn PostgreSQL",
+      "milestone": "M3",
+      "kind": "lab",
+      "depends_on": [
+        "HD-008"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Giải thích khóa, chỉ mục và ràng buộc bằng dữ liệu helpdesk."
+      ],
+      "steps": [
+        "Tạo compose.yaml theo docs/snippets.md, chạy `docker compose up -d db` và `docker compose exec db psql -U helpdesk -d helpdesk`.",
+        "Viết schema users, tickets, ticket_events. Đặt khóa ngoại cho tác giả, nhân viên được giao và phiếu. Dùng CHECK cho status và role, email duy nhất.",
+        "Tạo truy vấn danh sách theo chủ sở hữu và trạng thái, sắp xếp created_at, id. Dùng EXPLAIN với dữ liệu mẫu đủ lớn.",
+        "Thử ghi phiếu có tác giả sai và lưu mã lỗi PostgreSQL."
+      ],
+      "deliverables": [
+        "compose.yaml và docs/data-model.md"
+      ],
+      "acceptance_criteria": [
+        "Khóa ngoại từ chối bản ghi mồ côi.",
+        "Mô tả truy vấn nào dùng chỉ mục và vì sao planner có thể quét bảng nhỏ."
+      ],
+      "verification": [
+        "Chạy EXPLAIN ANALYZE cho truy vấn danh sách và ghi lỗi 23503 từ khóa ngoại."
+      ],
+      "labels": [
+        "M3",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "Khóa chính, khóa ngoại, SQL, chỉ mục, kế hoạch truy vấn."
+      ],
+      "troubleshooting": [
+        "Nếu psql chưa sẵn sàng, xem `docker compose logs db` và health status."
+      ],
+      "reflection": "Khi nào một chỉ mục bổ sung làm chi phí ghi tăng?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-010",
+      "title": "Thay Map bằng PostgreSQL và migration có phiên bản",
+      "milestone": "M3",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-009"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Chạy schema lặp lại được trên cơ sở dữ liệu mới và lưu được phiếu qua lần khởi động lại."
+      ],
+      "steps": [
+        "Trong api, cài `npm install pg node-pg-migrate` và `npm install -D @types/pg`. Khai báo script migrate:up gọi `node-pg-migrate up --migrations-dir migrations`.",
+        "Chuyển schema đã thiết kế vào migrations/001-init.cjs. Dùng Pool đăng ký qua Nest provider và tham số hóa SQL bằng $1, $2.",
+        "Tách TicketRepository với create, findById, list. Seed bằng lệnh riêng cho local/test. Đóng Pool khi app tắt.",
+        "Dựng database thử mới, chạy migration hai lần, rồi tạo phiếu và restart app để đọc lại."
+      ],
+      "deliverables": [
+        "api/migrations/ và api/src/tickets/ticket.repository.ts"
+      ],
+      "acceptance_criteria": [
+        "Cơ sở dữ liệu mới dựng được từ migration; lần chạy thứ hai không chạy lại migration đã áp dụng.",
+        "Phiếu đọc lại được sau khi restart app."
+      ],
+      "verification": [
+        "Xuất DATABASE_URL cục bộ theo docs/snippets.md, chạy `npm run migrate:up` hai lần rồi `npm run test:e2e` trên DB test."
+      ],
+      "labels": [
+        "M3",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Migration, repository, connection pool, tham số truy vấn."
+      ],
+      "troubleshooting": [
+        "Nếu Pool lộ handle trong test, kiểm tra lifecycle và `await pool.end()`."
+      ],
+      "reflection": "Tại sao production không nên tự chạy migration mỗi lần một instance của dịch vụ khởi động?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-011",
+      "title": "Đăng nhập và quản lý phiên",
+      "milestone": "M3",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-010"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Thiết kế phiên có thể thu hồi và không lưu mật khẩu gốc."
+      ],
+      "steps": [
+        "Thêm bảng sessions chứa hash của token ngẫu nhiên, user_id và expires_at. Dùng crypto.scrypt với salt ngẫu nhiên, thông số ghi rõ và timingSafeEqual để kiểm tra mật khẩu.",
+        "Tạo POST /auth/login, POST /auth/logout và GET /auth/me. Đặt cookie HttpOnly, Secure trên HTTPS và SameSite=Lax. API production ở api.<domain>, giao diện ở app.<domain>.",
+        "Thêm kiểm tra Origin chính xác cho thao tác ghi từ trình duyệt, cấu hình CORS cho origin cụ thể và credentials. Dùng Vite proxy đồng nguồn khi chạy local.",
+        "Yêu cầu rate limiting có kho trạng thái dùng chung và trả 429 cho lượt vượt ngưỡng trước khi mở pilot."
+      ],
+      "deliverables": [
+        "api/src/auth/ và migration sessions"
+      ],
+      "acceptance_criteria": [
+        "Thông tin đăng nhập hợp lệ tạo phiên, sai trả 401, hết hạn hoặc logout làm phiên mất hiệu lực.",
+        "Yêu cầu ghi từ origin ngoài danh sách bị chặn."
+      ],
+      "verification": [
+        "Chạy test chính sách cookie, thời hạn, origin và lặp đăng nhập trên các instance ở staging khi đến HD-027."
+      ],
+      "labels": [
+        "M3",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Session, cookie, CORS, CSRF, rate limiting, hash."
+      ],
+      "troubleshooting": [
+        "Nếu dùng hai tên miền gốc khác nhau, trình duyệt có thể chặn cookie. Cấu hình hai subdomain của cùng một domain trước bài cloud."
+      ],
+      "reflection": "Khác biệt giữa bảo vệ cookie, cấu hình CORS và chặn yêu cầu ghi từ origin lạ là gì?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-012",
+      "title": "Áp dụng quyền ở từng phiếu",
+      "milestone": "M3",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-011"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Chứng minh người yêu cầu A không đọc, sửa hoặc xem lịch sử của B."
+      ],
+      "steps": [
+        "Thêm auth guard kiểm tra phiên và gắn userId, role vào request. Gắn guard cho điểm vào tickets.",
+        "Đưa owner_id vào truy vấn của REQUESTER. STAFF có thể xem, nhận phiếu và cập nhật trạng thái. Dùng 404 cho phiếu ngoài quyền. Phân công phải ghi version và lịch sử. Chỉ nhân viên được giao được chuyển trạng thái. Dùng 403 cho hành động thuộc vai trò khác.",
+        "Viết ma trận A, B, STAFF, chưa đăng nhập cho danh sách, chi tiết, lịch sử, phân công và chuyển trạng thái.",
+        "Viết test hai người yêu cầu nhìn thấy đúng phạm vi, dù họ biết id của nhau."
+      ],
+      "deliverables": [
+        "api/src/auth/session.guard.ts và api/test/ticket-permissions.e2e-spec.ts"
+      ],
+      "acceptance_criteria": [
+        "401 khi chưa có phiên, 404 cho phiếu ngoài phạm vi, 403 khi sai quyền vai trò.",
+        "Danh sách và lịch sử không làm lộ phiếu của người khác."
+      ],
+      "verification": [
+        "Chạy `npm run test:e2e -- ticket-permissions.e2e-spec.ts`."
+      ],
+      "labels": [
+        "M3",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Authentication, authorization, kiểm tra quyền cấp đối tượng."
+      ],
+      "troubleshooting": [
+        "Nếu truy cập chi tiết được chặn mà danh sách vẫn lộ, kiểm tra truy vấn list và mọi endpoint con."
+      ],
+      "reflection": "Tại sao ẩn nút trên giao diện không thực thi quyền?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-013",
+      "title": "Giữ lịch sử nhất quán khi có cập nhật đồng thời",
+      "milestone": "M3",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-012"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Bảo đảm một lần đổi trạng thái thành công chỉ sinh một sự kiện."
+      ],
+      "steps": [
+        "Thêm version vào tickets, trả version ở GET chi tiết. Yêu cầu expectedVersion khi chuyển trạng thái.",
+        "Trong transaction, UPDATE với điều kiện id và version, tăng version rồi INSERT ticket_events. Nếu không có dòng cập nhật trong phạm vi quyền đã kiểm tra, trả 409.",
+        "Gửi hai request cạnh tranh bằng Promise.all với cùng version và cùng nhân viên được phân công, dùng dữ liệu độc lập mỗi lượt.",
+        "Dùng test lỗi insert event để chứng minh UPDATE rollback khi không thể ghi lịch sử."
+      ],
+      "deliverables": [
+        "api/src/tickets/ và api/test/ticket-concurrency.e2e-spec.ts"
+      ],
+      "acceptance_criteria": [
+        "Một request thắng, request kia 409, chỉ một sự kiện được ghi.",
+        "Không có trạng thái mới nếu INSERT lịch sử thất bại."
+      ],
+      "verification": [
+        "Chạy test đồng thời 10 lượt và ghi kết quả từng lượt."
+      ],
+      "labels": [
+        "M3",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Transaction, optimistic concurrency, lịch sử sự kiện."
+      ],
+      "troubleshooting": [
+        "Dùng cùng một client từ pool cho BEGIN, UPDATE, INSERT và COMMIT. Luôn release client."
+      ],
+      "reflection": "Nếu client nhận timeout sau COMMIT rồi gửi lại, expectedVersion giải quyết phần nào và phần nào cần idempotency?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-014",
+      "title": "Chia giao diện React theo dữ liệu",
+      "milestone": "M4",
+      "kind": "lab",
+      "depends_on": [
+        "HD-008"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Hiểu component, props, key và state bằng danh sách phiếu mẫu."
+      ],
+      "steps": [
+        "Chạy `npm create vite@latest web -- --template react-ts` rồi `npm install` trong web, chốt React 19 bằng `npm install react@19 react-dom@19` và `npm install -D @types/react@19 @types/react-dom@19`, ghi version và commit lockfile.",
+        "Dựng TicketList, TicketRow, StatusBadge và FilterBar với fixture đủ ba trạng thái. Dùng id làm key.",
+        "Giữ bộ lọc trong component cha, tính danh sách dẫn xuất trong lúc render. Thêm vùng báo rỗng và label cho điều khiển."
+      ],
+      "deliverables": [
+        "web/src/ và web/package-lock.json"
+      ],
+      "acceptance_criteria": [
+        "Đổi bộ lọc hiển thị đúng fixture. Danh sách rỗng có thông báo rõ.",
+        "Không nhân đôi state danh sách đã lọc."
+      ],
+      "verification": [
+        "Chạy `npm run dev`, thử từng bộ lọc và chạy `npm run build`."
+      ],
+      "labels": [
+        "M4",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "JSX, props, state, key, giá trị dẫn xuất."
+      ],
+      "troubleshooting": [
+        "Nếu state của hàng bị giữ sai sau lọc, kiểm tra key trùng hoặc key lấy từ vị trí mảng."
+      ],
+      "reflection": "Phần nào nên được suy ra mỗi lần render?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-015",
+      "title": "Lưu bộ lọc trong URL và dựng form",
+      "milestone": "M4",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-014"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Duy trì trạng thái điều hướng khi tải lại và gửi liên kết cho người khác."
+      ],
+      "steps": [
+        "Cài `npm install react-router-dom@7`. Tạo /tickets, /tickets/new và /tickets/:id.",
+        "Đồng bộ status với useSearchParams. Thử tải lại trang, Back/Forward và deep link.",
+        "Tạo form title và description có label, lỗi tại trường, focus tới lỗi đầu tiên. Tạm gửi vào fixture handler và vô hiệu hóa nút trong lúc gửi."
+      ],
+      "deliverables": [
+        "web/src/routes/ và web/src/features/tickets/TicketForm.tsx"
+      ],
+      "acceptance_criteria": [
+        "Mở deep link với query hiển thị bộ lọc đúng. Back/Forward giữ ngữ cảnh.",
+        "Dùng phím Tab và Enter để hoàn tất form với dữ liệu hợp lệ."
+      ],
+      "verification": [
+        "Chạy `npm run dev` và thử trực tiếp các route, gồm form lỗi."
+      ],
+      "labels": [
+        "M4",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Router, URL state, form, accessibility cơ bản."
+      ],
+      "troubleshooting": [
+        "Nếu Back đi qua mọi ký tự tìm kiếm, dùng replace cho cập nhật trung gian."
+      ],
+      "reflection": "Khi nào lưu bộ lọc trong URL hợp lý hơn state cục bộ?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-016",
+      "title": "Kết nối React với NestJS và phiên đăng nhập",
+      "milestone": "M4",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-015",
+        "HD-012"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Xử lý dữ liệu máy chủ, lỗi mạng và hết phiên qua một đầu mối."
+      ],
+      "steps": [
+        "Cài `npm install @tanstack/react-query@5`. Dựng apiFetch với credentials: 'include', hủy qua signal và kiểm tra response.ok.",
+        "Thiết lập QueryClientProvider và Vite proxy theo docs/snippets.md. Dùng query key gồm endpoint, page và status.",
+        "Làm màn đăng nhập gọi login, lấy /auth/me và chuyển về trang yêu cầu khi hợp lệ. Khi logout hoặc hết phiên, xóa cache dữ liệu người dùng trước chuyển trang.",
+        "Dùng DevTools mô phỏng mạng chậm và offline, phân biệt pending, empty, error, success."
+      ],
+      "deliverables": [
+        "web/src/lib/api.ts và màn đăng nhập"
+      ],
+      "acceptance_criteria": [
+        "Đăng nhập, tạo phiếu, tải lại vẫn thấy phiếu đúng người.",
+        "Hết phiên chuyển về đăng nhập và dữ liệu cũ không xuất hiện với tài khoản khác."
+      ],
+      "verification": [
+        "Chạy `npm run dev` ở web và api. Dùng throttling, offline và hai tài khoản seed."
+      ],
+      "labels": [
+        "M4",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Server state, cache, query key và AbortSignal."
+      ],
+      "troubleshooting": [
+        "Nếu cookie thiếu, kiểm tra proxy, credentials, origin và thuộc tính Secure của môi trường."
+      ],
+      "reflection": "Vì sao đổi tài khoản phải xóa dữ liệu đã cache?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-017",
+      "title": "Hoàn tất màn xử lý phiếu và xử lý xung đột",
+      "milestone": "M4",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-016",
+        "HD-013"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Gửi hành động đúng quyền và phản hồi rõ khi một nhân viên khác đã xử lý trước."
+      ],
+      "steps": [
+        "Dựng bảng công việc STAFF với trang danh sách, phân công cho bản thân và lịch sử.",
+        "Gửi expectedVersion khi đổi trạng thái. Khi 409, tải lại chi tiết và hiện nội dung yêu cầu kiểm tra rồi thao tác lại.",
+        "Thêm phân trang phía máy chủ, sắp xếp bằng created_at và id. Hạn chế pageSize và đổi về trang 1 khi lọc.",
+        "Thử trên hai cửa sổ với cùng tài khoản STAFF trong hai phiên độc lập cùng mở một phiếu, hoàn thành tài liệu video hoặc ảnh có chú thích."
+      ],
+      "deliverables": [
+        "web/src/features/tickets/ và evidence/HD-017/"
+      ],
+      "acceptance_criteria": [
+        "Một cửa sổ cập nhật, cửa sổ còn lại báo xung đột và hiển thị dữ liệu mới.",
+        "Người yêu cầu thấy trạng thái và lịch sử của phiếu mình."
+      ],
+      "verification": [
+        "Dùng hai phiên trình duyệt độc lập. Kiểm tra Network không lặp mutation xung đột tự động."
+      ],
+      "labels": [
+        "M4",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Mutation, invalidation, phân trang và quá trình làm mới khi xung đột."
+      ],
+      "troubleshooting": [
+        "Nếu danh sách không cập nhật sau mutation, kiểm tra query key bị invalidate và key đang dùng."
+      ],
+      "reflection": "Vì sao bản đầu dùng cập nhật sau khi máy chủ xác nhận thay vì tự đoán thành công?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-018",
+      "title": "Kiểm thử luồng người dùng với Playwright",
+      "milestone": "M4",
+      "kind": "review",
+      "depends_on": [
+        "HD-017"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Tái hiện hành vi người dùng từ trình duyệt đến cơ sở dữ liệu."
+      ],
+      "steps": [
+        "Trong web, chạy `npm install -D @playwright/test` và `npx playwright install chromium`. Dùng baseURL cục bộ và seed riêng mỗi lượt.",
+        "Viết test requester tạo phiếu, staff nhận và hoàn tất, requester mở lại xem lịch sử. Tạo BrowserContext riêng cho từng vai trò.",
+        "Viết test người dùng khác mở deep link của phiếu và bị từ chối. Tìm phần tử theo role hoặc label.",
+        "Chạy 2 lượt trên dữ liệu sạch. Lưu trace khi lỗi và không commit trace chứa cookie."
+      ],
+      "deliverables": [
+        "web/e2e/ và web/playwright.config.ts"
+      ],
+      "acceptance_criteria": [
+        "Hai kịch bản chạy lặp lại được. Khi làm sai quyền, test âm thất bại.",
+        "Các test không phụ thuộc thứ tự chạy."
+      ],
+      "verification": [
+        "Chạy `npx playwright test --project=chromium` và `npx playwright show-report` khi cần."
+      ],
+      "labels": [
+        "M4",
+        "Kiểm chứng"
+      ],
+      "knowledge": [
+        "Kiểm thử trình duyệt, locator, test isolation."
+      ],
+      "troubleshooting": [
+        "Nếu test phụ thuộc timeout cố định, thay bằng assertion chờ trạng thái cụ thể."
+      ],
+      "reflection": "Hành vi nào nên kiểm thử ở API và hành vi nào cần trình duyệt thật?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-019",
+      "title": "Đóng gói NestJS với Docker",
+      "milestone": "M5",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-018"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Tạo image runtime chạy nhất quán, hỗ trợ cổng do cloud cấu hình."
+      ],
+      "steps": [
+        "Dựa vào Dockerfile trong docs/snippets.md, dùng npm ci ở build stage và npm ci --omit=dev ở runtime stage. Thêm .dockerignore để bỏ node_modules, .env và evidence.",
+        "Lắng nghe process.env.PORT hoặc 3000 tại 0.0.0.0. Tách /health sống và /ready kiểm tra cơ sở dữ liệu với timeout.",
+        "Build bằng `docker build -t helpdesk-api:local api`. Chạy cổng khác mặc định và gọi cả hai endpoint.",
+        "Gửi SIGTERM bằng docker stop và xem shutdown hook đóng pool."
+      ],
+      "deliverables": [
+        "api/Dockerfile và api/.dockerignore"
+      ],
+      "acceptance_criteria": [
+        "Container chạy với user node, /health 200. /ready báo không sẵn sàng khi mất DB.",
+        "Image không chứa .env và không cần node_modules từ host."
+      ],
+      "verification": [
+        "Dùng `docker inspect helpdesk-api:local` và curl vào cổng đã map."
+      ],
+      "labels": [
+        "M5",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Image, container, build nhiều giai đoạn, health và readiness."
+      ],
+      "troubleshooting": [
+        "Nếu app chạy local nhưng container timeout, kiểm tra địa chỉ bind, map cổng và hostname DB."
+      ],
+      "reflection": "Tại sao /health và /ready không nên đồng nghĩa?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-020",
+      "title": "Tạo CI cho pull request",
+      "milestone": "M5",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-019"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Dùng workflow để tái hiện toàn bộ kiểm tra trước khi hợp nhất thay đổi."
+      ],
+      "steps": [
+        "Tạo .github/workflows/ci.yml với trigger pull_request, quyền contents: read và Node 24. Dùng npm ci theo từng lockfile.",
+        "Thêm PostgreSQL service cho job API, probe bằng pg_isready, migrate database test rồi chạy build, unit và e2e. Tách job web build và job Playwright nếu phù hợp.",
+        "Bắt buộc các job nền bằng quy tắc nhánh nếu gói GitHub hỗ trợ. Ghi cách xác nhận trạng thái nếu repo chưa được xuất bản.",
+        "Tạo nhánh thử làm hỏng test, xem đúng job đỏ rồi khôi phục."
+      ],
+      "deliverables": [
+        ".github/workflows/ci.yml và kết quả lượt chạy"
+      ],
+      "acceptance_criteria": [
+        "Bản tốt xanh, bản có lỗi đỏ. Workflow pull request không lấy bí mật triển khai.",
+        "Cài đặt sử dụng lockfile và database test riêng."
+      ],
+      "verification": [
+        "Mở Actions run của hai commit và ghi mã commit, tên job, kết quả."
+      ],
+      "labels": [
+        "M5",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "CI, workflow, service container, lockfile, branch protection."
+      ],
+      "troubleshooting": [
+        "Nếu health thất bại trong CI, xem port mapping và phân biệt job chạy trên host với container."
+      ],
+      "reflection": "Vì sao có thể cần cả kiểm tra cục bộ lẫn kiểm tra trên pull request?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-021",
+      "title": "Kiểm tra log, sự cố và hiệu năng cục bộ",
+      "milestone": "M5",
+      "kind": "review",
+      "depends_on": [
+        "HD-020"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Theo dõi một yêu cầu và tìm nguyên nhân từ phép đo trước khi tối ưu."
+      ],
+      "steps": [
+        "Thêm request ID và log JSON chứa method, route mẫu, status, duration_ms. Không ghi cookie, mật khẩu, nội dung phiếu.",
+        "Dùng Node fetch chạy 100 request synthetic theo nhóm 5 trên máy local, ghi p50/p95, môi trường và lỗi. Thử thêm chỉ mục cho truy vấn chậm và đo lại.",
+        "Dừng DB, gọi /ready và một route có truy vấn. Khởi động lại rồi đo thời gian phục hồi.",
+        "Rà soát log và đảm bảo một request_id tra được từ phản hồi đến log."
+      ],
+      "deliverables": [
+        "api/src/observability/ và evidence/HD-021/"
+      ],
+      "acceptance_criteria": [
+        "Báo cáo có tải, p95 và mã lỗi đo được. Log không chứa bí mật hay nội dung phiếu.",
+        "Có đường truy dấu từ request tới log."
+      ],
+      "verification": [
+        "Chạy script benchmark đã thêm và mô phỏng DB gián đoạn bằng Docker Compose local."
+      ],
+      "labels": [
+        "M5",
+        "Kiểm chứng"
+      ],
+      "knowledge": [
+        "Structured logging, correlation, percentile, độ sẵn sàng."
+      ],
+      "troubleshooting": [
+        "Làm ấm app và nói rõ mẫu nhỏ, một máy; tránh kết luận từ đúng một lần chạy."
+      ],
+      "reflection": "Nếu p95 tăng nhưng CPU ổn định, anh sẽ kiểm tra đâu trước?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-022",
+      "title": "Dựng nền GCP bằng Terraform",
+      "milestone": "M6",
+      "kind": "lab",
+      "depends_on": [
+        "HD-020"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Tạo hạ tầng staging tối thiểu và kiểm tra chi phí trước khi áp dụng."
+      ],
+      "steps": [
+        "Chọn project học riêng và region cho Cloud Run, Cloud SQL, Artifact Registry. Đối chiếu giá dự kiến, đặt Budget Alert và ghi ngưỡng tự dừng. Dùng Terraform với danh tính cục bộ đã cấp quyền.",
+        "Viết modules nhỏ hoặc tệp riêng cho service APIs, Artifact Registry, runtime identity, deploy identity, Secret Manager secret metadata và Cloud SQL PostgreSQL. Giữ secret value ngoài Terraform state.",
+        "Chạy `terraform fmt -check -recursive`, `terraform init`, `terraform validate`, `terraform plan -out=tfplan`. Đọc từng tài nguyên tạo/sửa/xóa trước `terraform apply tfplan` nếu đồng ý chi phí.",
+        "Ghi đầu ra không nhạy cảm vào evidence, bỏ state, plan và secret khỏi Git."
+      ],
+      "deliverables": [
+        "infra/ và evidence/HD-022/cost-plan.md"
+      ],
+      "acceptance_criteria": [
+        "Plan và giá dự kiến được ghi theo vùng và cấu hình. Hai danh tính runtime/deploy tách riêng.",
+        "Không commit tfstate, tfplan hoặc giá trị secret."
+      ],
+      "verification": [
+        "Xem Terraform plan và tài nguyên sau apply ở project học. Nếu chưa cấp ngân sách chỉ thực hiện đến plan."
+      ],
+      "labels": [
+        "M6",
+        "Phòng thực hành"
+      ],
+      "knowledge": [
+        "Infrastructure as Code, IAM, Terraform state, ngân sách cảnh báo."
+      ],
+      "troubleshooting": [
+        "Nếu API chưa bật hoặc quyền bị thiếu, đối chiếu project đang chọn và quyền thao tác trước khi retry."
+      ],
+      "reflection": "Tài nguyên nào tiếp tục tính tiền khi không có người truy cập?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-023",
+      "title": "Chạy migration và đưa NestJS lên Cloud Run",
+      "milestone": "M6",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-022",
+        "HD-021"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Dùng một image nhất quán cho dịch vụ và tác vụ migration."
+      ],
+      "steps": [
+        "Tạo giá trị kết nối và bí mật ở Secret Manager. Cấu hình hai Cloud Run workload kết nối Cloud SQL qua socket hoặc connector chính thức và cấp quyền tối thiểu.",
+        "Build image, push Artifact Registry, lấy digest. Tạo Cloud Run Job cùng image nhưng lệnh `npm run migrate:up`; giữ migration runner ở dependencies và copy migrations vào image.",
+        "Chạy `gcloud run jobs execute \"$MIGRATION_JOB\" --region \"$REGION\" --wait`. Chỉ deploy service khi job xanh. Giới hạn pool và max instances dựa trên giới hạn kết nối.",
+        "Kiểm tra /health, /ready và đọc lại phiếu demo sau khi tạo revision mới. Ghi tên revision, digest và lệnh cleanup."
+      ],
+      "deliverables": [
+        "infra/, api/Dockerfile và evidence/HD-023/"
+      ],
+      "acceptance_criteria": [
+        "Job thoát 0 rồi service chạy đúng digest và đọc được dữ liệu Cloud SQL.",
+        "Job lỗi dừng phát hành. Không đưa thông tin kết nối vào log."
+      ],
+      "verification": [
+        "Dùng lệnh gcloud đã nêu và curl tới URL staging để so status."
+      ],
+      "labels": [
+        "M6",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "Artifact Registry, Secret Manager, Cloud Run service/job, image digest."
+      ],
+      "troubleshooting": [
+        "Nếu /ready lỗi, kiểm tra Cloud SQL attachment, runtime IAM, socket path và pool timeout theo thứ tự."
+      ],
+      "reflection": "Tại sao dùng chung digest cho job và service giảm lỗi phát hành?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-024",
+      "title": "Đưa React lên Cloudflare Pages với tên miền",
+      "milestone": "M6",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-023"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Kiểm tra giao diện và máy chủ qua hai subdomain cùng miền gốc."
+      ],
+      "steps": [
+        "Tạo hai tên staging, ví dụ app-stg và api-stg trên cùng domain. Trỏ API tới điểm vào HTTPS được hỗ trợ cho region theo docs/architecture.md.",
+        "Build web với VITE_API_BASE_URL của staging, tạo dự án Pages kiểu Direct Upload và dùng `npx wrangler pages deploy dist --project-name \"$CF_PAGES_PROJECT\" --branch main` trong web.",
+        "Thêm custom domain cho Pages, CORS chính xác ở NestJS và cookie cùng miền gốc. Chừa public access cho API chạy từ trình duyệt, thực thi quyền ở backend.",
+        "Thử tải lại /tickets/:id, đăng nhập, tạo phiếu, logout và kiểm tra Cache-Control của API."
+      ],
+      "deliverables": [
+        "web/, cấu hình domain và evidence/HD-024/"
+      ],
+      "acceptance_criteria": [
+        "URL staging tải được deep link. Cookie và CORS cho phép đúng ứng dụng.",
+        "Phản hồi xác thực và dữ liệu cá nhân dùng no-store."
+      ],
+      "verification": [
+        "Dùng DevTools ở trình duyệt thật và curl -I cho tài nguyên tĩnh. Không ghi token vào log hoặc ảnh."
+      ],
+      "labels": [
+        "M6",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "DNS, HTTPS, SPA, Cloudflare Pages, Cache-Control."
+      ],
+      "troubleshooting": [
+        "Nếu deep link 404, kiểm tra chính sách SPA của Pages và có tệp 404.html hay không. Nếu cookie lỗi, kiểm tra hai hostname, HTTPS và credentials."
+      ],
+      "reflection": "Vì sao có thể cache lâu tệp JavaScript có hash nhưng phải kiểm soát cache phản hồi chứa dữ liệu phiên?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-025",
+      "title": "Tự động triển khai staging sau khi CI xanh",
+      "milestone": "M6",
+      "kind": "implementation",
+      "depends_on": [
+        "HD-024"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Phát hành có danh tính ngắn hạn, tuần tự và truy vết được từng commit."
+      ],
+      "steps": [
+        "Cấu hình GitHub Actions OIDC và Workload Identity Federation giới hạn repo, chủ repo và ref dự kiến. Dùng service account impersonation nếu chọn mô hình này. Tách token Pages quyền vừa đủ vào môi trường staging.",
+        "Tạo workflow phát hành với concurrency theo môi trường. Chạy build/test, push image, chạy job migration theo digest, deploy Cloud Run, smoke API, deploy Pages rồi smoke trình duyệt.",
+        "Ghi mapping commit → image digest → Cloud Run revision → Pages deployment. Chặn luồng khi migration hoặc smoke thất bại.",
+        "Tạo một thay đổi nhỏ và một lượt lỗi có chủ đích trên staging; ghi job dừng ở bước nào."
+      ],
+      "deliverables": [
+        ".github/workflows/deploy.yml và evidence/HD-025/"
+      ],
+      "acceptance_criteria": [
+        "Commit đã qua CI tự lên staging. Migration lỗi không phát hành ứng dụng mới.",
+        "GitHub Actions không chứa khóa service account dài hạn và pull request không được deploy."
+      ],
+      "verification": [
+        "Xem Actions run và metadata hai nền tảng. Đối chiếu cùng commit với digest và deployment ID."
+      ],
+      "labels": [
+        "M6",
+        "Xây dựng sản phẩm"
+      ],
+      "knowledge": [
+        "CD, OIDC, Workload Identity Federation, concurrency, artifact promotion."
+      ],
+      "troubleshooting": [
+        "Nếu auth lỗi, kiểm tra điều kiện provider, id-token: write và quyền impersonation theo đúng flow."
+      ],
+      "reflection": "Điều gì có thể xảy ra nếu hai workflow chạy migration và deploy nối đuôi sai thứ tự?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-026",
+      "title": "Hoàn thiện quy trình phát hành production",
+      "milestone": "M7",
+      "kind": "release",
+      "depends_on": [
+        "HD-025"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Phát hành bản đã kiểm tra lên môi trường tách biệt có thể lặp lại."
+      ],
+      "steps": [
+        "Tạo môi trường production, danh tính, bí mật, database và domain riêng sau khi ước tính chi phí. Có thể chỉ bật production trong cửa sổ demo.",
+        "Dùng workflow_dispatch theo commit/digest staging đã qua test. Backend dùng đúng digest. Frontend build lại theo production nếu URL được nhúng lúc build và lưu checksum.",
+        "Chạy migration mở rộng tương thích ngược trước. Chạy smoke gồm login, tạo phiếu, quyền truy cập và lịch sử. Bảo vệ điểm tạo tài khoản demo bằng luồng cấp tài khoản có kiểm soát.",
+        "Ghi runbook ai phát hành, cách truy dấu và điểm dừng khi smoke lỗi."
+      ],
+      "deliverables": [
+        "docs/runbook.md và evidence/HD-026/"
+      ],
+      "acceptance_criteria": [
+        "Có bản production còn truy cập được trong cửa sổ demo, tách DB và bí mật khỏi staging.",
+        "Phát hành chỉ diễn ra sau thao tác chủ động và có dấu vết."
+      ],
+      "verification": [
+        "Từ máy thứ hai chạy luồng demo bằng hai tài khoản giả và ghi release ID."
+      ],
+      "labels": [
+        "M7",
+        "Phát hành"
+      ],
+      "knowledge": [
+        "Continuous Delivery, environment, migration tương thích ngược, checksum."
+      ],
+      "troubleshooting": [
+        "Nếu action không hỗ trợ môi trường theo gói đang dùng, giới hạn quyền run workflow, branch điều kiện và giữ bước phát hành chủ động được ghi nhận."
+      ],
+      "reflection": "Vì sao backend có thể promote nguyên digest trong khi frontend có thể phải build lại?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-027",
+      "title": "Diễn tập rollback, khôi phục và quan sát",
+      "milestone": "M7",
+      "kind": "review",
+      "depends_on": [
+        "HD-026"
+      ],
+      "estimated_hours": 6,
+      "learning_objectives": [
+        "Phân biệt rollback ứng dụng với phục hồi dữ liệu bằng sự cố có kiểm soát."
+      ],
+      "steps": [
+        "Trên staging, phát hành phiên bản làm hỏng một hành vi demo an toàn. Tìm revision và request ID từ log, ghi thời gian phát hiện.",
+        "Thử đổi traffic về revision trước bằng `gcloud run services update-traffic \"$SERVICE\" --to-revisions \"$PREVIOUS_REVISION=100\" --region \"$REGION\"` và chọn Pages deployment tốt trước đó trong dashboard.",
+        "Diễn tập phục hồi DB từ backup vào instance thử đã dự toán, hoặc từ dump dữ liệu giả vào database local nếu chưa có ngân sách phục hồi cloud. Ghi số phiếu và event sau khôi phục.",
+        "Kiểm tra giới hạn đăng nhập khi nhiều instance và đặt cảnh báo tỷ lệ lỗi có cửa sổ đo rõ ràng."
+      ],
+      "deliverables": [
+        "evidence/HD-027/ và docs/runbook.md"
+      ],
+      "acceptance_criteria": [
+        "Ứng dụng cũ hoạt động với schema hiện tại sau rollback. Có số liệu thời gian và kiểm chứng dữ liệu.",
+        "Bài khôi phục ghi chính xác đã diễn tập trên cloud hay local."
+      ],
+      "verification": [
+        "Lặp lại smoke sau khi rollback, kiểm tra log theo correlation và so số lượng hàng phục hồi."
+      ],
+      "labels": [
+        "M7",
+        "Kiểm chứng"
+      ],
+      "knowledge": [
+        "Rollback, revision, backup, RTO, RPO."
+      ],
+      "troubleshooting": [
+        "Nếu bản cũ lỗi với schema mới, dừng quy trình và kiểm tra chiến lược expand/contract trước khi thử lại."
+      ],
+      "reflection": "Khi nào đổi revision là đủ, khi nào phải khôi phục từ bản sao lưu?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    },
+    {
+      "id": "HD-028",
+      "title": "Bàn giao demo và kết thúc vòng đời tài nguyên học",
+      "milestone": "M7",
+      "kind": "release",
+      "depends_on": [
+        "HD-027"
+      ],
+      "estimated_hours": 5,
+      "learning_objectives": [
+        "Tái dựng được sản phẩm từ bộ hướng dẫn và giải thích quyết định kỹ thuật trong hồ sơ năng lực."
+      ],
+      "steps": [
+        "Tạo clone sạch ở commit phát hành và thực hiện lại cài, migrate, seed, test theo README. Quay demo ngắn từ đăng nhập đến xử lý phiếu.",
+        "Viết một trang hồ sơ dự án có sơ đồ, trade-off, lỗi từng gặp, bằng chứng CI/CD và phạm vi kiểm thử. Ghi phần cần thêm trước khi dùng dữ liệu thật.",
+        "Giữ bản xuất dữ liệu giả nếu cần. Với staging học đã xác định được danh sách tài nguyên, xem `terraform plan -destroy` rồi mới thực hiện dọn theo docs/runbook.md. Kiểm tra Cloud SQL, image tồn, token và tài nguyên nằm ngoài Terraform.",
+        "Ghi rõ bản demo nào còn chạy và ngày xem lại chi phí nếu giữ lại."
+      ],
+      "deliverables": [
+        "README sản phẩm, evidence/HD-028/ và hồ sơ dự án"
+      ],
+      "acceptance_criteria": [
+        "Clone sạch chạy lại được với hướng dẫn và kịch bản demo có hình hoặc log.",
+        "Có xác nhận dọn tài nguyên hoặc danh sách tài nguyên chủ động giữ lại."
+      ],
+      "verification": [
+        "Chạy thử từ bản clone, đối chiếu Billing Inventory và dashboard hai nhà cung cấp."
+      ],
+      "labels": [
+        "M7",
+        "Phát hành"
+      ],
+      "knowledge": [
+        "Reproducibility, runbook, cleanup và kiểm chứng vận hành."
+      ],
+      "troubleshooting": [
+        "Khi tài nguyên còn phụ thuộc hoặc khóa xóa, rà soát backup và ownership trước khi thay đổi khóa."
+      ],
+      "reflection": "Nếu phải triển khai lại sau một tháng, chứng cứ nào giúp anh biết mình dùng đúng phiên bản và cấu hình?",
+      "verification_status": "draft/unverified",
+      "verification_evidence": null
+    }
+  ]
+}
