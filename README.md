@@ -33,3 +33,7 @@ Mã khởi đầu trong `starter/` gồm máy chủ Node.js mẫu và ba bài te
 - Mở [HD-001](https://github.com/huyqta/helpdesk-flow/issues/1) để bắt đầu. Xem [toàn bộ 28 GitHub Issues](https://github.com/huyqta/helpdesk-flow/issues).
 - Bài [HD-022](https://github.com/huyqta/helpdesk-flow/issues/21) hướng dẫn dựng hạ tầng Google Cloud bằng Terraform.
 - Xem [ví dụ stream ở nhánh tham khảo](https://github.com/huyqta/helpdesk-flow/tree/reference/reference) sau khi làm HD-003.
+
+## Hướng dẫn thực hành v1.3
+
+Mỗi bài có điểm bắt đầu, lệnh chạy, kết quả để đối chiếu, xử lý lỗi và bài tự làm. Các ví dụ có thể chạy nằm trong `labs/`; mỗi bài liên kết đúng mã nguồn cần dùng. Các bước tích hợp đưa kết quả của từng checkpoint vào sản phẩm. Xem [phạm vi kiểm chứng](evidence/pla-1.3.md) trước khi chạy các bài cloud.

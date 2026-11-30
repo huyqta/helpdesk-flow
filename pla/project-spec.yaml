@@ -2,10 +2,11 @@ schema_version: "1.0"
 project_id: helpdesk-flow
 title: HelpDesk Flow
 content_language: vi
+curriculum_version: "1.3"
 domain: [software, cloud-devops]
 learner:
   baseline: "Có kinh nghiệm dự án phần mềm. Chưa giả định đã nắm JavaScript bất đồng bộ, NestJS hoặc React."
-  mode: guided
+  mode: guided_complete
   duration_weeks: 16
   weekly_hours: "10–12"
 constraints:

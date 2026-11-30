@@ -88,7 +88,18 @@
       ],
       "reflection": "Khi chuyển từ Node.js thuần sang NestJS, phần nào của luồng vẫn xảy ra như cũ?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, đã giải nén hoặc clone repo. Cần Node.js bất kỳ để thử biểu thức nếu chưa cài Node 24.",
+        "commands": [
+          "node -e \"console.log('A'); Promise.resolve().then(() => console.log('B')); console.log('C')\""
+        ],
+        "expected": "A, C, B mỗi chữ một dòng. Promise chạy sau stack đồng bộ hiện tại.",
+        "exercise": "Thêm queueMicrotask trước Promise rồi dự đoán thứ tự in mới.",
+        "files": [],
+        "issue_file": "issues/HD-001.md"
+      }
     },
     {
       "id": "HD-002",
@@ -129,7 +140,22 @@
       ],
       "reflection": "Thông tin nào cần gửi cho người khác để họ tái hiện một lỗi môi trường?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, có starter/package.json, starter/package-lock.json và starter/.nvmrc. Hai cửa sổ Bash. Cài Node theo docs/environment.md.",
+        "commands": [
+          "node --version",
+          "npm --version",
+          "git --version",
+          "npm --prefix starter ci --offline",
+          "npm --prefix starter test"
+        ],
+        "expected": "Phiên bản Node bắt đầu bằng v24. Ba kiểm thử đạt. Chạy thêm quy trình smoke bên dưới.",
+        "exercise": "Đổi cổng sang 3100, kiểm tra cổng mặc định không được dùng bởi tiến trình bài học.",
+        "files": [],
+        "issue_file": "issues/HD-002.md"
+      }
     },
     {
       "id": "HD-003",
@@ -171,7 +197,26 @@
       ],
       "reflection": "Khi nào stream giúp giảm bộ nhớ nhưng vẫn không giải quyết được tác vụ nặng CPU?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, có starter/node-labs/event-loop.mjs. Mã sao chép cần Node 24 và tệp giả trong thư mục tạm.",
+        "commands": [
+          "node starter/node-labs/event-loop.mjs",
+          "work=\"$(mktemp -d)\"",
+          "printf 'phiếu mẫu\\n' > \"$work/source.txt\"",
+          "node labs/HD-003.mjs \"$work/source.txt\" \"$work/copied.txt\"",
+          "cmp \"$work/source.txt\" \"$work/copied.txt\"",
+          "if node labs/HD-003.mjs \"$work/source.txt\" \"$work/copied.txt\"; then exit 1; fi",
+          "rm -r -- \"$work\""
+        ],
+        "expected": "A B C D. cmp thoát 0. Lần sau báo EEXIST vì bảo vệ tệp đích.",
+        "exercise": "Thử tệp 10 MB và so mức dùng bộ nhớ với readFile.",
+        "files": [
+          "labs/HD-003.mjs"
+        ],
+        "issue_file": "issues/HD-003.md"
+      }
     },
     {
       "id": "HD-004",
@@ -213,7 +258,20 @@
       ],
       "reflection": "Khi TypeScript báo title là string, lúc nhận dữ liệu từ trình duyệt còn cần kiểm tra gì?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, hai cửa sổ Bash, Node 24. Mã nằm ở labs/HD-004.mts.",
+        "commands": [
+          "PORT=3104 node labs/HD-004.mts"
+        ],
+        "expected": "Máy chủ lắng nghe cổng 3104. Kiểm tra GET và POST bằng lệnh bên dưới.",
+        "exercise": "Thêm GET /tickets để liệt kê phiếu và một kiểm thử cho danh sách rỗng.",
+        "files": [
+          "labs/HD-004.mts"
+        ],
+        "issue_file": "issues/HD-004.md"
+      }
     },
     {
       "id": "HD-005",
@@ -255,7 +313,23 @@
       ],
       "reflection": "Đơn vị nào nên biết HTTP status, đơn vị nào nên chịu trách nhiệm quy tắc nghiệp vụ?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc của repo, chưa có api/. Cần Node 24, npm và quyền tải package.",
+        "commands": [
+          "npx --yes @nestjs/cli@11.0.24 new api --package-manager npm --skip-git --strict",
+          "cp labs/HD-005/main.ts api/src/main.ts",
+          "npm --prefix api run build",
+          "PORT=3000 npm --prefix api run start"
+        ],
+        "expected": "Nest khởi động; GET /health trả 200, POST /tickets trả 201.",
+        "exercise": "Tách TicketsController, TicketsService và AppModule thành ba tệp, rồi build lại.",
+        "files": [
+          "labs/HD-005/main.ts"
+        ],
+        "issue_file": "issues/HD-005.md"
+      }
     },
     {
       "id": "HD-006",
@@ -297,7 +371,23 @@
       ],
       "reflection": "Vì sao dữ liệu thừa bị từ chối thay vì tự động bỏ qua trong bài này?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, api/src/main.ts đúng như HD-005. Cần Python 3 và npm. Nếu máy chủ HD-005 còn chạy hãy dừng bằng Ctrl+C.",
+        "commands": [
+          "npm --prefix api install class-validator class-transformer @nestjs/swagger@11",
+          "(cd api && python3 ../labs/HD-006/validation.py)",
+          "npm --prefix api run build",
+          "ENABLE_DOCS=1 npm --prefix api run start"
+        ],
+        "expected": "Có /docs-json. Payload title dài 1 ký tự và payload có trường lạ trả 400.",
+        "exercise": "Thêm trường description tùy chọn tối đa 2.000 ký tự và cập nhật hợp đồng.",
+        "files": [
+          "labs/HD-006/validation.py"
+        ],
+        "issue_file": "issues/HD-006.md"
+      }
     },
     {
       "id": "HD-007",
@@ -339,7 +429,20 @@
       ],
       "reflection": "Nếu thêm REOPEN theo yêu cầu khách hàng, những test và quyền nào cần sửa?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, có Node 24. Bài kiểm tra hàm chuyển trạng thái trên mô hình nhỏ, dễ đọc và tái hiện.",
+        "commands": [
+          "node labs/HD-007.mjs"
+        ],
+        "expected": "Bốn phép kiểm tra hợp lệ và không hợp lệ đạt.",
+        "exercise": "Nối hàm vào service của HD-005, ánh xạ trường hợp chuyển sai thành HTTP 409.",
+        "files": [
+          "labs/HD-007.mjs"
+        ],
+        "issue_file": "issues/HD-007.md"
+      }
     },
     {
       "id": "HD-008",
@@ -379,7 +482,20 @@
       ],
       "reflection": "Test nào sẽ vẫn xanh nếu controller quên dùng validation pipe?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, máy chủ Nest từ HD-006 đang chạy ở cổng 3000.",
+        "commands": [
+          "TEST_API=http://127.0.0.1:3000 node --test labs/HD-008/http.test.mjs"
+        ],
+        "expected": "Ba kiểm thử HTTP đạt, gồm 201, 200, 400 và 404.",
+        "exercise": "Tắt forbidNonWhitelisted tạm thời, tìm test đỏ rồi bật lại.",
+        "files": [
+          "labs/HD-008/http.test.mjs"
+        ],
+        "issue_file": "issues/HD-008.md"
+      }
     },
     {
       "id": "HD-009",
@@ -421,7 +537,23 @@
       ],
       "reflection": "Khi nào một chỉ mục bổ sung làm chi phí ghi tăng?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, Docker đang chạy. Dùng cổng 5432 nếu đang trống. Mật khẩu mẫu dùng riêng cho lab.",
+        "commands": [
+          "docker run --name helpdesk-lab-db -d -e POSTGRES_USER=helpdesk -e POSTGRES_PASSWORD=local-demo-only -e POSTGRES_DB=helpdesk -p 127.0.0.1:5432:5432 postgres:17",
+          "for attempt in {1..30}; do docker exec helpdesk-lab-db pg_isready -U helpdesk -d helpdesk && break; sleep 1; done",
+          "docker exec -i helpdesk-lab-db psql -v ON_ERROR_STOP=1 -U helpdesk -d helpdesk < labs/HD-009.sql",
+          "docker exec helpdesk-lab-db psql -U helpdesk -d helpdesk -c '\\dt'"
+        ],
+        "expected": "Có ba bảng users, tickets và ticket_events. Giữ container cho bài tiếp theo.",
+        "exercise": "Thử thêm ticket có owner_id không tồn tại rồi giải thích lỗi khóa ngoại.",
+        "files": [
+          "labs/HD-009.sql"
+        ],
+        "issue_file": "issues/HD-009.md"
+      }
     },
     {
       "id": "HD-010",
@@ -463,7 +595,31 @@
       ],
       "reflection": "Tại sao production không nên tự chạy migration mỗi lần một instance của dịch vụ khởi động?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, api/ từ HD-005 và PostgreSQL đang chạy với schema HD-009.",
+        "commands": [
+          "npm --prefix api install pg",
+          "mkdir -p api/scripts api/migrations",
+          "cp labs/HD-010/{query,migrate}.mjs api/scripts/",
+          "cp labs/HD-009.sql api/migrations/001-init.sql",
+          "npm --prefix api pkg set scripts.migrate:up=\"node scripts/migrate.mjs\"",
+          "export DATABASE_URL=postgresql://helpdesk:local-demo-only@127.0.0.1:5432/helpdesk",
+          "npm --prefix api run migrate:up",
+          "npm --prefix api run migrate:up",
+          "docker exec helpdesk-lab-db psql -U helpdesk -d helpdesk -c \"INSERT INTO users(id,email,role) VALUES ('00000000-0000-0000-0000-000000000001','a@example.invalid','REQUESTER') ON CONFLICT DO NOTHING\"",
+          "docker exec helpdesk-lab-db psql -U helpdesk -d helpdesk -c \"INSERT INTO tickets(owner_id,title) VALUES ('00000000-0000-0000-0000-000000000001','Mẫu đọc từ PostgreSQL')\"",
+          "DATABASE_URL=postgresql://helpdesk:local-demo-only@127.0.0.1:5432/helpdesk node api/scripts/query.mjs 00000000-0000-0000-0000-000000000001"
+        ],
+        "expected": "Migration báo Đã chạy 001-init ở lượt đầu, Đã áp dụng 001-init ở lượt thứ hai, và truy vấn trả mảng JSON chứa phiếu mẫu.",
+        "exercise": "Tạo migration 002 thêm trường priority và dùng truy vấn trong repository Nest.",
+        "files": [
+          "labs/HD-010/migrate.mjs",
+          "labs/HD-010/query.mjs"
+        ],
+        "issue_file": "issues/HD-010.md"
+      }
     },
     {
       "id": "HD-011",
@@ -505,7 +661,20 @@
       ],
       "reflection": "Khác biệt giữa bảo vệ cookie, cấu hình CORS và chặn yêu cầu ghi từ origin lạ là gì?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, Node 24. Mẫu này chạy trên dữ liệu giả để học hash mật khẩu và token.",
+        "commands": [
+          "node labs/HD-011.mjs"
+        ],
+        "expected": "Bốn kiểm tra đạt. Cùng mật khẩu có thể tạo hai chuỗi lưu khác nhau do salt.",
+        "exercise": "Dùng scrypt bất đồng bộ trong server. Thêm phiên hết hạn và kiểm tra logout thu hồi phiên.",
+        "files": [
+          "labs/HD-011.mjs"
+        ],
+        "issue_file": "issues/HD-011.md"
+      }
     },
     {
       "id": "HD-012",
@@ -547,7 +716,20 @@
       ],
       "reflection": "Tại sao ẩn nút trên giao diện không thực thi quyền?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, Node 24. Đọc docs/requirements.md về REQUESTER và STAFF.",
+        "commands": [
+          "node labs/HD-012.mjs"
+        ],
+        "expected": "Bốn kiểm tra phạm vi đạt. ID người dùng truyền riêng khỏi câu lệnh SQL.",
+        "exercise": "Thêm kiểm tra A và B mỗi người có một phiếu, rồi kiểm tra list và endpoint lịch sử.",
+        "files": [
+          "labs/HD-012.mjs"
+        ],
+        "issue_file": "issues/HD-012.md"
+      }
     },
     {
       "id": "HD-013",
@@ -589,7 +771,20 @@
       ],
       "reflection": "Nếu client nhận timeout sau COMMIT rồi gửi lại, expectedVersion giải quyết phần nào và phần nào cần idempotency?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, container PostgreSQL HD-009 và người dùng mẫu từ HD-010 đang có.",
+        "commands": [
+          "docker exec -i helpdesk-lab-db psql -v ON_ERROR_STOP=1 -U helpdesk -d helpdesk < labs/HD-013.sql"
+        ],
+        "expected": "PostgreSQL báo CREATE FUNCTION. Chạy phép thử thành công và stale version ở phần kiểm tra.",
+        "exercise": "Gửi hai truy vấn đồng thời trên cùng version và xác nhận chỉ một dòng lịch sử.",
+        "files": [
+          "labs/HD-013.sql"
+        ],
+        "issue_file": "issues/HD-013.md"
+      }
     },
     {
       "id": "HD-014",
@@ -630,7 +825,26 @@
       ],
       "reflection": "Phần nào nên được suy ra mỗi lần render?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, chưa có web/. Node 24 và npm có thể tải package.",
+        "commands": [
+          "npm create vite@9.4.0 web -- --template react-ts --no-interactive",
+          "npm --prefix web install",
+          "npm --prefix web install react@19 react-dom@19",
+          "npm --prefix web install -D @types/react@19 @types/react-dom@19",
+          "cp labs/HD-014/App.tsx web/src/App.tsx",
+          "npm --prefix web run build",
+          "npm --prefix web run dev -- --host 127.0.0.1"
+        ],
+        "expected": "Trang / hiển thị ba phiếu. Chọn OPEN chỉ còn một dòng.",
+        "exercise": "Tách TicketRow và thêm bộ lọc theo từ khóa.",
+        "files": [
+          "labs/HD-014/App.tsx"
+        ],
+        "issue_file": "issues/HD-014.md"
+      }
     },
     {
       "id": "HD-015",
@@ -671,7 +885,23 @@
       ],
       "reflection": "Khi nào lưu bộ lọc trong URL hợp lý hơn state cục bộ?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, web/ tạo từ HD-014. Hai cửa sổ Bash nếu muốn build khi dev server chạy.",
+        "commands": [
+          "npm --prefix web install react-router-dom@7",
+          "cp labs/HD-015/App.tsx web/src/App.tsx",
+          "npm --prefix web run build",
+          "npm --prefix web run dev -- --host 127.0.0.1"
+        ],
+        "expected": "URL /tickets?status=OPEN giữ bộ lọc khi tải lại. Form title ngắn hiện lỗi.",
+        "exercise": "Thêm điều hướng quay về danh sách sau khi gửi form hợp lệ.",
+        "files": [
+          "labs/HD-015/App.tsx"
+        ],
+        "issue_file": "issues/HD-015.md"
+      }
     },
     {
       "id": "HD-016",
@@ -714,7 +944,26 @@
       ],
       "reflection": "Vì sao đổi tài khoản phải xóa dữ liệu đã cache?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, web/ từ HD-015 và Nest ở cổng 3000. Dùng mã bài này trên nhánh lab để thử kết nối.",
+        "commands": [
+          "npm --prefix web install @tanstack/react-query@5",
+          "cp labs/HD-016/{App.tsx,api.ts} web/src/",
+          "cp labs/HD-016/vite.config.ts web/vite.config.ts",
+          "npm --prefix web run build",
+          "npm --prefix web run dev -- --host 127.0.0.1"
+        ],
+        "expected": "Trang hiện Máy chủ: ok. Dừng server Nest rồi tải lại sẽ thấy thông báo lỗi.",
+        "exercise": "Áp dụng apiFetch vào trang vé và phân biệt 401 với 404.",
+        "files": [
+          "labs/HD-016/App.tsx",
+          "labs/HD-016/api.ts",
+          "labs/HD-016/vite.config.ts"
+        ],
+        "issue_file": "issues/HD-016.md"
+      }
     },
     {
       "id": "HD-017",
@@ -757,7 +1006,22 @@
       ],
       "reflection": "Vì sao bản đầu dùng cập nhật sau khi máy chủ xác nhận thay vì tự đoán thành công?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, có web/ từ HD-016. Bài dùng mô phỏng hai lượt cập nhật để hiểu giao diện 409.",
+        "commands": [
+          "cp labs/HD-017/ConflictDemo.tsx web/src/App.tsx",
+          "npm --prefix web run build",
+          "npm --prefix web run dev -- --host 127.0.0.1"
+        ],
+        "expected": "Bấm Cửa A trước, Cửa B sau. Cửa B báo xung đột và hiển thị phiên bản mới.",
+        "exercise": "Đổi mô phỏng sang gọi endpoint chuyển trạng thái với expectedVersion.",
+        "files": [
+          "labs/HD-017/ConflictDemo.tsx"
+        ],
+        "issue_file": "issues/HD-017.md"
+      }
     },
     {
       "id": "HD-018",
@@ -799,7 +1063,23 @@
       ],
       "reflection": "Hành vi nào nên kiểm thử ở API và hành vi nào cần trình duyệt thật?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, web từ HD-017 đang chạy ở 127.0.0.1:5173, có npm và Chromium của Playwright.",
+        "commands": [
+          "npm --prefix web install -D @playwright/test",
+          "mkdir -p web/e2e",
+          "cp labs/HD-018/conflict.spec.ts web/e2e/",
+          "(cd web && npx playwright install chromium && npx playwright test e2e/conflict.spec.ts)"
+        ],
+        "expected": "Một kiểm thử Chromium đạt. Trang web có hai vùng được định danh.",
+        "exercise": "Thêm bài test khi Cửa B thao tác trước và Cửa A nhận xung đột.",
+        "files": [
+          "labs/HD-018/conflict.spec.ts"
+        ],
+        "issue_file": "issues/HD-018.md"
+      }
     },
     {
       "id": "HD-019",
@@ -841,7 +1121,25 @@
       ],
       "reflection": "Tại sao /health và /ready không nên đồng nghĩa?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, api/ đã build được từ HD-006, có scripts và migrations từ HD-010, Docker hoạt động, cổng 3119 trống.",
+        "commands": [
+          "cp labs/HD-019/{Dockerfile,.dockerignore} api/",
+          "docker build -t helpdesk-api:lab api",
+          "docker run --rm -d --name helpdesk-api-lab -e PORT=3119 -p 127.0.0.1:3119:3119 helpdesk-api:lab",
+          "curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:3119/health",
+          "docker stop helpdesk-api-lab"
+        ],
+        "expected": "Phản hồi {\"status\":\"ok\"}. Container thoát khi dừng.",
+        "exercise": "Thêm endpoint readiness có timeout và thử khi PostgreSQL tắt.",
+        "files": [
+          "labs/HD-019/.dockerignore",
+          "labs/HD-019/Dockerfile"
+        ],
+        "issue_file": "issues/HD-019.md"
+      }
     },
     {
       "id": "HD-020",
@@ -883,7 +1181,25 @@
       ],
       "reflection": "Vì sao có thể cần cả kiểm tra cục bộ lẫn kiểm tra trên pull request?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, starter có package-lock.json, có quyền push nhánh thử và dùng GitHub Actions.",
+        "commands": [
+          "git switch -c lab/hd-020",
+          "mkdir -p .github/workflows",
+          "cp labs/HD-020/ci.yml .github/workflows/ci.yml",
+          "git add .github/workflows/ci.yml",
+          "git commit -m \"Thêm kiểm tra starter trên GitHub Actions\"",
+          "git push -u origin HEAD"
+        ],
+        "expected": "Trong pull request có job starter. Chạy xanh khi ba test pass.",
+        "exercise": "Mở rộng workflow bằng build API, web và service PostgreSQL dành cho test.",
+        "files": [
+          "labs/HD-020/ci.yml"
+        ],
+        "issue_file": "issues/HD-020.md"
+      }
     },
     {
       "id": "HD-021",
@@ -925,7 +1241,20 @@
       ],
       "reflection": "Nếu p95 tăng nhưng CPU ổn định, anh sẽ kiểm tra đâu trước?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, máy chủ local đang chạy ở cổng 3000. Dùng dữ liệu giả.",
+        "commands": [
+          "node labs/HD-021.mjs http://127.0.0.1:3000/health"
+        ],
+        "expected": "JSON có passed=100, failed=0 và p50_ms/p95_ms. Nếu server tắt, failed=100 và mã thoát 1.",
+        "exercise": "Đo /ready khi có database rồi giải thích khác biệt về độ trễ.",
+        "files": [
+          "labs/HD-021.mjs"
+        ],
+        "issue_file": "issues/HD-021.md"
+      }
     },
     {
       "id": "HD-022",
@@ -967,7 +1296,29 @@
       ],
       "reflection": "Tài nguyên nào tiếp tục tính tiền khi không có người truy cập?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, Terraform >=1.6, gcloud đã chọn project học riêng. Xác nhận quota, vùng, billing và chi phí Cloud SQL trước apply.",
+        "commands": [
+          "mkdir -p infra",
+          "cp labs/HD-022/main.tf infra/main.tf",
+          "gcloud auth application-default login",
+          "read -r -p 'Project ID: ' TF_VAR_project_id",
+          "read -r -p 'Region: ' TF_VAR_region",
+          "export TF_VAR_project_id TF_VAR_region",
+          "terraform -chdir=infra fmt",
+          "terraform -chdir=infra init",
+          "terraform -chdir=infra validate",
+          "terraform -chdir=infra plan -out=tfplan"
+        ],
+        "expected": "Validate thành công. Plan liệt kê service API, registry, runtime account, secret và Cloud SQL. Dừng để đọc và dự toán.",
+        "exercise": "Tách deploy identity ra khỏi runtime và ghi rõ vai trò từng danh tính.",
+        "files": [
+          "labs/HD-022/main.tf"
+        ],
+        "issue_file": "issues/HD-022.md"
+      }
     },
     {
       "id": "HD-023",
@@ -1010,7 +1361,29 @@
       ],
       "reflection": "Tại sao dùng chung digest cho job và service giảm lỗi phát hành?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, HD-022 đã được apply trong project học nếu muốn chạy cloud, api image build được từ HD-019. Cần gcloud, Docker và quyền deploy.",
+        "commands": [
+          "read -r -p 'Project ID: ' PROJECT_ID",
+          "read -r -p 'Region: ' REGION",
+          "REGISTRY=\"$REGION-docker.pkg.dev/$PROJECT_ID/helpdesk-lab\"",
+          "gcloud auth configure-docker \"$REGION-docker.pkg.dev\"",
+          "docker build -t \"$REGISTRY/api:lab\" api",
+          "docker push \"$REGISTRY/api:lab\"",
+          "DIGEST=\"$(docker inspect --format '{{index .RepoDigests 0}}' \"$REGISTRY/api:lab\")\"",
+          "gcloud run deploy helpdesk-api-lab --project \"$PROJECT_ID\" --region \"$REGION\" --image \"$DIGEST\" --no-allow-unauthenticated",
+          "URL=\"$(gcloud run services describe helpdesk-api-lab --project \"$PROJECT_ID\" --region \"$REGION\" --format='value(status.url)')\"",
+          "curl -fsS -H \"Authorization: Bearer $(gcloud auth print-identity-token)\" \"$URL/health\""
+        ],
+        "expected": "Cloud Run trả {\"status\":\"ok\"} với caller có quyền invoker. Đây là smoke riêng cho container Nest.",
+        "exercise": "Sau khi chạy migration cùng digest, đặt smoke /ready có Cloud SQL.",
+        "files": [
+          "labs/HD-023/migrate-cloud.sh"
+        ],
+        "issue_file": "issues/HD-023.md"
+      }
     },
     {
       "id": "HD-024",
@@ -1052,7 +1425,20 @@
       ],
       "reflection": "Vì sao có thể cache lâu tệp JavaScript có hash nhưng phải kiểm soát cache phản hồi chứa dữ liệu phiên?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, web build được từ HD-014/015; Cloudflare đã có tài khoản. Dùng trang tĩnh độc lập để thử reload deep link.",
+        "commands": [
+          "npm --prefix web run build",
+          "read -r -p 'Tên Pages project: ' CF_PAGES_PROJECT",
+          "(cd web && npx --yes wrangler@4 login && npx --yes wrangler@4 pages project create \"$CF_PAGES_PROJECT\" --production-branch main && npx --yes wrangler@4 pages deploy dist --project-name \"$CF_PAGES_PROJECT\" --branch main)"
+        ],
+        "expected": "Wrangler báo URL pages.dev. Nếu đang dùng giao diện HD-015, tải lại /tickets?status=OPEN vẫn mở được.",
+        "exercise": "Thêm app-stg và api-stg cùng miền gốc rồi tự kiểm tra cookie và CORS khi kết nối API.",
+        "files": [],
+        "issue_file": "issues/HD-024.md"
+      }
     },
     {
       "id": "HD-025",
@@ -1094,7 +1480,23 @@
       ],
       "reflection": "Điều gì có thể xảy ra nếu hai workflow chạy migration và deploy nối đuôi sai thứ tự?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc, đã có api/ và web/ cùng lockfile, Cloud Run migration job từ HD-023. Biết tên môi trường staging và repo GitHub đã được cấp federation. Thiết lập các biến ghi trong workflow trước khi push.",
+        "commands": [
+          "mkdir -p .github/workflows",
+          "cp labs/HD-025/staging.yml .github/workflows/staging.yml",
+          "git add .github/workflows/staging.yml",
+          "git diff --cached --check"
+        ],
+        "expected": "Workflow xuất hiện trong diff. Khi cấu hình xong và merge trên main, job build/test chạy trước Google Cloud và Pages.",
+        "exercise": "Thử để migration lỗi trên staging và ghi bằng chứng pipeline dừng trước khi đổi revision.",
+        "files": [
+          "labs/HD-025/staging.yml"
+        ],
+        "issue_file": "issues/HD-025.md"
+      }
     },
     {
       "id": "HD-026",
@@ -1136,7 +1538,23 @@
       ],
       "reflection": "Vì sao backend có thể promote nguyên digest trong khi frontend có thể phải build lại?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Máy học, có gcloud, tài khoản production có quyền phù hợp và một digest đã đối chiếu ở staging. Chọn project production riêng cho lab.",
+        "commands": [
+          "read -r -p 'Project production: ' PROJECT_ID",
+          "read -r -p 'Region: ' REGION",
+          "read -r -p 'Image đầy đủ kèm @sha256: ' DIGEST",
+          "if ! grep -Eq \"@sha256:[0-9a-f]{64}$\" <<< \"$DIGEST\"; then echo 'Digest không hợp lệ'; exit 1; fi",
+          "gcloud run deploy helpdesk-api-prod --project \"$PROJECT_ID\" --region \"$REGION\" --image \"$DIGEST\" --no-allow-unauthenticated",
+          "gcloud run services describe helpdesk-api-prod --project \"$PROJECT_ID\" --region \"$REGION\" --format='value(status.latestReadyRevisionName)'"
+        ],
+        "expected": "In tên revision production mới. Đối chiếu digest với staging trước khi mở quyền truy cập phù hợp.",
+        "exercise": "Đóng gói lệnh thành workflow_dispatch, bổ sung smoke theo hai vai trò và phát hành Pages theo đúng môi trường.",
+        "files": [],
+        "issue_file": "issues/HD-026.md"
+      }
     },
     {
       "id": "HD-027",
@@ -1178,7 +1596,23 @@
       ],
       "reflection": "Khi nào đổi revision là đủ, khi nào phải khôi phục từ bản sao lưu?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Máy học, gcloud đã đăng nhập, service staging có ít nhất hai revision đúng phạm vi lab. Dùng project riêng cho lab.",
+        "commands": [
+          "read -r -p 'Project staging: ' PROJECT_ID",
+          "read -r -p 'Region: ' REGION",
+          "gcloud run revisions list --service helpdesk-api-lab --project \"$PROJECT_ID\" --region \"$REGION\"",
+          "read -r -p 'Revision tốt trước đó: ' PREVIOUS_REVISION",
+          "gcloud run services update-traffic helpdesk-api-lab --to-revisions \"$PREVIOUS_REVISION=100\" --project \"$PROJECT_ID\" --region \"$REGION\"",
+          "gcloud run services describe helpdesk-api-lab --project \"$PROJECT_ID\" --region \"$REGION\" --format='yaml(status.traffic)'"
+        ],
+        "expected": "Revision đã chọn nhận 100% traffic. Kiểm tra /health sau khi chuyển.",
+        "exercise": "Mô phỏng phục hồi bản dump vào database thử rồi tính thời gian và mức mất dữ liệu từ số liệu thực tế.",
+        "files": [],
+        "issue_file": "issues/HD-027.md"
+      }
     },
     {
       "id": "HD-028",
@@ -1220,7 +1654,22 @@
       ],
       "reflection": "Nếu phải triển khai lại sau một tháng, chứng cứ nào giúp anh biết mình dùng đúng phiên bản và cấu hình?",
       "verification_status": "draft/unverified",
-      "verification_evidence": null
+      "verification_evidence": null,
+      "assistance_mode": "guided_complete",
+      "guided_checkpoint": {
+        "starting_state": "Thư mục gốc của bản clone Git, đã commit các tệp cho bản demo. Cần Node 24, npm và Git.",
+        "commands": [
+          "bash labs/HD-028.sh .",
+          "git status --short"
+        ],
+        "expected": "Ba test starter pass từ clone sạch, log có commit đã kiểm tra.",
+        "exercise": "Bổ sung build API và web, rồi đo end-to-end từ clone sạch và ghi phần cloud còn dùng.",
+        "files": [
+          "labs/HD-028.sh"
+        ],
+        "issue_file": "issues/HD-028.md"
+      }
     }
-  ]
+  ],
+  "curriculum_version": "1.3"
 }
