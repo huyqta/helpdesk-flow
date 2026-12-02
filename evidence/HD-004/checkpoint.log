@@ -1,0 +1,66 @@
+# HD-004 — Nhật ký kiểm chứng (2026-12-02)
+
+## 1. Checkpoint: labs/HD-004.mts (PORT=3104)
+Command: PORT=3104 node labs/HD-004.mts
+
+### GET /health
+$ curl -isS http://127.0.0.1:3104/health
+HTTP/1.1 200 OK
+content-type: application/json
+
+{"status":"ok"}
+
+### POST /tickets (valid)
+$ curl -isS -H 'Content-Type: application/json' -d '{"title":"Lỗi máy in"}' http://127.0.0.1:3104/tickets
+HTTP/1.1 201 Created
+location: /tickets/47233b69-1109-4979-b7b0-58a0afbbfd13
+content-type: application/json
+
+{"id":"47233b69-1109-4979-b7b0-58a0afbbfd13","title":"Lỗi máy in","status":"OPEN"}
+
+### POST /tickets (empty title)
+$ curl -isS -H 'Content-Type: application/json' -d '{"title":" "}' http://127.0.0.1:3104/tickets
+HTTP/1.1 400 Bad Request
+content-type: application/json
+
+{"error":"invalid_title"}
+
+### POST /tickets (too large)
+$ node -e "process.stdout.write(JSON.stringify({title:'x'.repeat(20000)}))" | curl -isS -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:3104/tickets
+HTTP/1.1 413 Payload Too Large
+content-type: application/json
+
+{"error":"too_large"}
+
+Exit code: 0
+
+## 2. TypeScript check & unit tests (starter/)
+$ ./starter/node_modules/.bin/tsc -p starter/tsconfig.json --noEmit
+Exit code: 0
+
+$ npm --prefix starter test
+✔ GET /health trả về JSON và mã 200
+✔ Đường dẫn chưa hỗ trợ trả về mã 404
+✔ Sai phương thức trả về mã 405 và header Allow
+✔ GET /tickets trả về danh sách rỗng khi chưa có phiếu
+✔ POST /tickets hợp lệ trả về 201 kèm Location và truy xuất được qua GET
+✔ POST /tickets với title rỗng trả về 400
+✔ POST /tickets với JSON hỏng trả về 400
+✔ POST /tickets vượt quá 16 KiB trả về 413
+✔ GET /tickets/:id không tồn tại trả về 404
+✔ stream-copy (4 tests)
+13/13 pass, Exit code: 0
+
+## 3. Tích hợp curl trên starter/node-labs/http-server.mjs (PORT=3105)
+$ PORT=3105 node starter/node-labs/http-server.mjs
+Máy chủ đang nghe tại http://127.0.0.1:3105
+
+- GET /health -> 200 OK {"status":"ok"}
+- GET /tickets (empty) -> 200 OK []
+- POST /tickets (valid) -> 201 Created, location: /tickets/52dbb97c-daed-4b9e-b3d1-bba0e7586e56, {"id":"52dbb97c-daed-4b9e-b3d1-bba0e7586e56","title":"Lỗi máy in","status":"OPEN"}
+- GET /tickets (after POST) -> 200 OK [{"id":"52dbb97c-daed-4b9e-b3d1-bba0e7586e56","title":"Lỗi máy in","status":"OPEN"}]
+- POST /tickets (empty title) -> 400 Bad Request {"error":"invalid_title"}
+- POST /tickets (invalid JSON) -> 400 Bad Request {"error":"invalid_json"}
+- POST /tickets (too large) -> 413 Payload Too Large {"error":"too_large"}
+- GET /unknown -> 404 Not Found {"error":"not_found"}
+Exit code: 0
