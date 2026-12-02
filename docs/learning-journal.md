@@ -78,3 +78,21 @@
   - Smoke test `http-server.mjs`: `/health` trả `200` với `{"status":"ok"}`, `/missing` trả `404`, sau khi dừng server thì `curl` lỗi kết nối (`exit 7`).
   - **Lỗi môi trường đã gặp & xử lý:** Chạy `npm --prefix starter ci --offline` sai thư mục gây `EUSAGE` (thiếu `package-lock.json`); chạy đúng từ thư mục gốc thì thành công. Cổng `3100` đã có tiến trình chạy sẵn (`EADDRINUSE`), cần kiểm tra cổng trống trước khi khởi động server.
   - **Docker:** Daemon chưa chạy → cần mở Docker Desktop và bật tích hợp WSL 2 trước `HD-009`.
+
+## HD-003 — Khảo sát event loop và đọc tệp dạng stream
+
+- **Bài:** HD-003 | **Ngày:** 2026-12-01 | **Môi trường:** macOS (`Darwin 25.6.0`, `arm64`), `zsh`, Node.js `v24.22.0` | **Base Commit:** `4227875`
+- **Bàn giao & bằng chứng:** [stream-copy.mjs](../starter/node-labs/stream-copy.mjs) · [stream-copy.test.mjs](../starter/node-labs/stream-copy.test.mjs) · [summary.md](../evidence/HD-003/summary.md) · [checkpoint.log](../evidence/HD-003/checkpoint.log)
+- **Dự đoán & đầu ra quan sát được:**
+  - `node node-labs/event-loop.mjs` in đúng **A → B → C → D** (đồng bộ trên Call Stack → Microtask `Promise` → Macrotask `setTimeout`).
+  - Sao chép `sample.txt` 100.000 dòng (`ticket\n`) bằng `stream-copy.mjs`: `cmp` thoát `0`, khớp SHA-256 `c3f9bf19fdd195c8c8de2626528834f025c3cada3177ce4d18f9935b495379f5`.
+  - Đo trễ timer khi chặn CPU đồng bộ `~200 ms`: `setTimeout(..., 0)` tăng từ `3.29 ms` (baseline) lên `202.29 ms` vì luồng JS chính bị giữ trên Call Stack nên Event Loop chưa thể chuyển sang pha Timers.
+  - So sánh bộ nhớ tệp `10 MiB`: `readFile` nạp trọn `+10.00 MiB` vào `arrayBuffers`, còn `stream-copy` qua `pipeline` chỉ tăng đỉnh `+4.38 MiB` nhờ đọc/ghi theo khối và điều tiết **backpressure**.
+- **Lỗi đã tái hiện & kiểm chứng:**
+  - Ghi vào tệp đích đã có → `EEXIST` (exit `1`), giữ nguyên tệp đích nhờ cờ `{ flags: 'wx' }`.
+  - Nguồn không tồn tại → `ENOENT` (exit `1`) và không để lại tệp đích rỗng nhờ mở nguồn bằng `open(sourcePath, 'r')` trước khi gọi `createWriteStream`.
+  - Thiếu tham số đầu vào → thông báo cách dùng rõ ràng, exit `1`.
+- **Quyết định kỹ thuật:**
+  - Chọn mở tệp nguồn trước bằng `fs/promises.open` (kèm kiểm tra `isDirectory()`) rồi nối `sourceHandle.createReadStream()` vào `pipeline(..., createWriteStream(dst, { flags: 'wx' }))` thay vì gọi trực tiếp `createReadStream(src)` song song với `createWriteStream(dst)` (tránh tạo tệp đích rỗng khi nguồn lỗi `ENOENT`).
+- **Tự giải thích cho buổi sau:**
+  - Stream giúp tiết kiệm RAM (xử lý từng chunk, chịu backpressure) nhưng không giải quyết tác vụ nặng CPU đồng bộ chạy trên main thread — những tác vụ đó vẫn chặn Event Loop và cần đẩy sang `Worker Threads`, API bất đồng bộ của `libuv` hoặc worker nền.

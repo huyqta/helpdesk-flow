@@ -1,0 +1,116 @@
+# HD-003 Checkpoint, Integration & Timing Log
+Date: 2026-12-01T10:00:17+07:00
+OS: macOS (Darwin 25.6.0, arm64)
+Shell: zsh
+Base Git Commit: 4227875
+
+## Tool Versions
+$ node --version
+v24.22.0
+
+$ npm --version
+11.19.1
+
+$ git --version
+git version 2.47.0
+
+## 1. Guided Checkpoint (event-loop.mjs & labs/HD-003.mjs)
+$ node starter/node-labs/event-loop.mjs
+A: bắt đầu chạy mã đồng bộ
+B: kết thúc mã đồng bộ
+C: callback của Promise
+D: callback của timer
+Exit Code: 0
+
+$ work="$(mktemp -d)" && printf 'phiếu mẫu\n' > "$work/source.txt"
+$ node labs/HD-003.mjs "$work/source.txt" "$work/copied.txt"
+Exit Code: 0
+
+$ cmp "$work/source.txt" "$work/copied.txt"
+Exit Code: 0
+
+$ node labs/HD-003.mjs "$work/source.txt" "$work/copied.txt"
+EEXIST: file already exists, open '<tmp>/copied.txt'
+Exit Code: 1
+
+$ rm -r -- "$work"
+Exit Code: 0
+
+## 2. Project Integration (starter/node-labs/stream-copy.mjs)
+$ (cd starter && node node-labs/event-loop.mjs)
+A: bắt đầu chạy mã đồng bộ
+B: kết thúc mã đồng bộ
+C: callback của Promise
+D: callback của timer
+Exit Code: 0
+
+$ node -e "process.stdout.write('ticket\n'.repeat(100000))" > "$work/sample.txt"
+# Size: 684K (700,000 bytes)
+$ (cd starter && node node-labs/stream-copy.mjs "$work/sample.txt" "$work/copy.txt")
+Exit Code: 0
+
+$ cmp "$work/sample.txt" "$work/copy.txt"
+Exit Code: 0
+
+$ shasum -a 256 "$work/sample.txt" "$work/copy.txt"
+c3f9bf19fdd195c8c8de2626528834f025c3cada3177ce4d18f9935b495379f5  <tmp>/sample.txt
+c3f9bf19fdd195c8c8de2626528834f025c3cada3177ce4d18f9935b495379f5  <tmp>/copy.txt
+
+## 3. Error Handling Verification
+$ (cd starter && node node-labs/stream-copy.mjs "$work/sample.txt" "$work/copy.txt")
+Lỗi sao chép tệp: EEXIST: file already exists, open '<tmp>/copy.txt'
+Exit Code: 1
+
+$ (cd starter && node node-labs/stream-copy.mjs "$work/missing.txt" "$work/should-not-exist.txt")
+Lỗi sao chép tệp: ENOENT: no such file or directory, open '<tmp>/missing.txt'
+Exit Code: 1
+Destination file created: false
+
+$ (cd starter && node node-labs/stream-copy.mjs)
+Lỗi sao chép tệp: Thiếu đường dẫn nguồn hoặc đích. Cách dùng: node node-labs/stream-copy.mjs <nguồn> <đích>
+Exit Code: 1
+
+## 4. Event Loop Timer Delay Benchmark (200 ms synchronous CPU loop)
+# Baseline (không có vòng lặp chặn):
+A: bắt đầu chạy mã đồng bộ
+B: kết thúc mã đồng bộ
+C: callback của Promise (sau 1.97 ms)
+D: callback của timer (trễ thực tế: 3.29 ms với timeout 0 ms)
+
+# Blocked (thêm vòng lặp đồng bộ ~200 ms trên bản sao tạm, sau đó đã xóa bản sao):
+A: bắt đầu chạy mã đồng bộ
+B: kết thúc mã đồng bộ (đã chặn CPU 200.04 ms)
+C: callback của Promise (sau 202.12 ms)
+D: callback của timer (trễ thực tế: 202.29 ms với timeout 0 ms)
+
+## 5. Self-Study: 10 MB Copy Memory Comparison (readFile vs stream-copy)
+# Input: 10 MiB (10,485,760 bytes)
+# Method 1: readFile + writeFile
+elapsedMs: 9.22 ms
+before:    rss=43.17 MiB, heapUsed=4.47 MiB, arrayBuffers=0.13 MiB
+afterRead: rss=54.09 MiB, heapUsed=4.21 MiB, arrayBuffers=10.13 MiB
+delta:     deltaRss=+10.92 MiB, deltaArrayBuffers=+10.00 MiB
+cmp exit:  0
+
+# Method 2: stream-copy (pipeline)
+elapsedMs: 15.93 ms
+before:    rss=45.91 MiB, heapUsed=4.43 MiB, arrayBuffers=0.13 MiB
+peak:      rss=57.28 MiB, arrayBuffers=4.51 MiB
+delta:     deltaPeakRss=+11.38 MiB, deltaPeakArrayBuffers=+4.38 MiB
+cmp exit:  0
+
+## 6. Unit Tests
+$ npm --prefix starter test
+✔ GET /health trả về JSON và mã 200
+✔ Đường dẫn chưa hỗ trợ trả về mã 404
+✔ Sai phương thức trả về mã 405 và header Allow
+✔ stream-copy sao chép tệp giống hệt tệp nguồn và thoát mã 0
+✔ stream-copy báo lỗi và thoát mã 1 khi thiếu đối số đầu vào
+✔ stream-copy báo ENOENT, thoát mã 1 và không tạo tệp đích khi nguồn không tồn tại
+✔ stream-copy báo EEXIST và giữ nguyên tệp đích khi đích đã tồn tại
+tests 7 | pass 7 | fail 0
+Exit Code: 0
+
+## Cleanup
+Temporary workspace directory deleted (rm -r -- "$work"), exit 0.
+starter/node-labs/event-loop.mjs kept clean (no blocking loop left in repo).
