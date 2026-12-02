@@ -1,0 +1,68 @@
+=== Environment ===
+Node: v24.22.0
+npm: 11.19.1
+NestJS CLI: 11.0.24
+
+=== 1. Checkpoint (labs/HD-005/main.ts) ===
+$ cp labs/HD-005/main.ts api/src/main.ts && npm --prefix api run build
+> api@0.0.1 build
+> nest build
+Exit code: 0
+
+$ PORT=3000 node api/dist/main.js &
+$ curl -isS http://127.0.0.1:3000/health
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+{"status":"ok"}
+
+$ curl -isS -H 'Content-Type: application/json' -d '{"title":"Lỗi máy in"}' http://127.0.0.1:3000/tickets
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+{"id":"e5fb39b9-2186-4d18-ace1-03cd438d9254","title":"Lỗi máy in","status":"OPEN"}
+
+$ curl -isS http://127.0.0.1:3000/tickets/unknown
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+{"message":"Không thấy phiếu","error":"Not Found","statusCode":404}
+
+=== 2. Tích hợp & Tách Module / Controller / Service ===
+$ cd api && npx nest g module tickets && npx nest g controller tickets && npx nest g service tickets
+CREATE src/tickets/tickets.module.ts
+UPDATE src/app.module.ts
+CREATE src/tickets/tickets.controller.spec.ts
+CREATE src/tickets/tickets.controller.ts
+CREATE src/tickets/tickets.service.spec.ts
+CREATE src/tickets/tickets.service.ts
+Exit code: 0
+
+$ npm --prefix api run build && npm --prefix api test
+> api@0.0.1 build
+> nest build
+
+> api@0.0.1 test
+> jest
+PASS src/app.controller.spec.ts
+PASS src/tickets/tickets.service.spec.ts
+PASS src/tickets/tickets.controller.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       7 passed, 7 total
+Exit code: 0
+
+=== 3. Kiểm chứng curl tích hợp ===
+$ curl -isS http://127.0.0.1:3000/health
+HTTP/1.1 200 OK
+{"status":"ok"}
+
+$ curl -sS -i -H 'Content-Type: application/json' -d '{"title":"Lỗi máy in"}' http://127.0.0.1:3000/tickets
+HTTP/1.1 201 Created
+{"id":"a8eb7f10-22ea-4944-831e-2fe723a141c0","title":"Lỗi máy in","status":"OPEN"}
+
+$ curl -isS http://127.0.0.1:3000/tickets/a8eb7f10-22ea-4944-831e-2fe723a141c0
+HTTP/1.1 200 OK
+{"id":"a8eb7f10-22ea-4944-831e-2fe723a141c0","title":"Lỗi máy in","status":"OPEN"}
+
+$ curl -isS http://127.0.0.1:3000/tickets/unknown
+HTTP/1.1 404 Not Found
+{"message":"Không thấy phiếu","error":"Not Found","statusCode":404}
+Exit code: 0
